@@ -1,8 +1,8 @@
 /* OASIS.bxl — one room, many lives
    House colour: Pantone 14-4812 Aqua Splash (Colour of the Year 2027) */
 :root {
-  --aqua: #85CED1;        /* Aqua Splash */
-  --aqua-deep: #2A8F94;   /* hover, links on light */
+  --aqua: #7BEEFD;        /* OASIS blue (bright aqua) */
+  --aqua-deep: #0E7486;   /* hover, links on light */
   --ink: #0F3B3E;         /* deep teal, text + dark scenes */
   --paper: #EEF5F5;       /* cool off-white, the model's world */
   --mist: #DCEEEE;
