@@ -1,14 +1,16 @@
 # Site OASIS.bxl
 
-Reprise fidèle du site Carrd d'OASIS.bxl (oasisbxl.carrd.co) : même mise en page, mêmes textes et mêmes photos. Il est hébergé sur Vercel et habillé aux couleurs de **Pantone 14-4812 Aqua Splash**, la couleur de l'année 2027.
+Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : une maquette 3D isométrique de l'espace public qui se monte, se démonte puis se réorganise au défilement. Il est hébergé sur Vercel et déployé automatiquement à chaque commit sur `main`.
 
-- `index.html` : la page complète (HTML et CSS en ligne), exportée de Carrd puis corrigée. Les e-mails, cachés par Cloudflare, sont devenus de vrais liens `mailto:`. Les images ont reçu des textes alternatifs et le pied de page a été corrigé.
-- Palette, dans le bloc `<style id="aqua-splash">` :
-  - Aqua Splash `#85CED1` pour les sections lieu et le hero ;
-  - `#0F3B3E` (sarcelle profonde) pour les boutons, les tarifs et le texte ;
-  - `#E4F4F4` (brume) pour les sections coworking ;
-  - `#2A8F94` pour les survols.
-- Gimmick : un nuancier façon carte Pantone, « OASIS.bxl · 14-4812 · AQUA SPLASH », fixé en bas à gauche.
-- `assets/images/` : photos compressées (1 800 px max). `card.jpg` (image de partage) a été recolorée en Aqua Splash.
-- Déploiement : automatique par Vercel à chaque commit sur `main`.
-- Domaine : à brancher (oasisbxl.be envisagé), avec un enregistrement A vers Vercel comme pour postcarbon.be.
+## Structure
+- `index.html` : chargement, accueil, manifeste, cinq usages (Present, Perform, Gather, Practise, Work), le lieu, le coworking et le contact.
+- `css/style.css` : palette **Pantone 14-4812 Aqua Splash** (`#85CED1`), sarcelle profonde `#0F3B3E` et papier `#EEF5F5`. Typographies : Dela Gothic One et Instrument Sans.
+- `js/scene.js` : la maquette de l'espace public, tirée des plans ArchiCAD de Post Carbon (05/11/2026). Elle comprend la salle d'exposition (12 × 14,79 m, toiture en sheds), la coursive en U, l'escalier, le couloir, le hall d'accueil avec le bar et les sanitaires. Les 40 modules aqua y prennent cinq dispositions.
+- `js/main.js` : le rendu Three.js et l'orchestration au défilement (GSAP ScrollTrigger).
+- `js/vendor/` : three r170, GSAP 3.12.5 et ScrollTrigger, copiés en local (aucun CDN).
+- `assets/images/` : photos.
+
+## À venir
+- Remplacer la maquette procédurale par le modèle ArchiCAD exporté (OBJ → GLB) quand il sera disponible.
+- Ajouter les photos du Drive OASIS.
+- Prévoir une version française.
