@@ -5,12 +5,12 @@ import * as THREE from 'three';
 
 export const COLORS = {
   wall: 0xF3F7F7,
-  wallCut: 0xDDE8E8,
-  floor: 0xE4EDED,
+  wallCut: 0xE8F3F3,
+  floor: 0xFFFFFF,
   slab: 0xFFFFFF,
-  rail: 0x0F3B3E,
-  aqua: 0x85CED1,
-  people: 0x2A8F94,
+  rail: 0x2A8F94,
+  aqua: 0x0F3B3E,        // modules: deep teal, so they read on an Aqua Splash page
+  people: 0xFFFFFF,
   bar: 0x0F3B3E,
 };
 

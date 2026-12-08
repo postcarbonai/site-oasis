@@ -18,7 +18,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400);
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0xBFD9DA, 1.55));
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9FD3D5, 1.5));
 const sun = new THREE.DirectionalLight(0xffffff, 2.1);
 sun.position.set(-18, 34, 12);
 sun.castShadow = true;
@@ -177,10 +177,6 @@ function setupScroll() {
       uses.forEach((u, i) => u.classList.toggle('is-active', i === idx));
       num.textContent = idx + 1; bar.style.width = ((idx + 1) / 5) * 100 + '%';
     },
-  });
-  ScrollTrigger.create({
-    trigger: '.uses', start: 'top 55%', end: 'bottom 45%',
-    toggleClass: { targets: document.body, className: 'is-dark' },
   });
   // past the uses, stop drawing the 3D
   ScrollTrigger.create({
