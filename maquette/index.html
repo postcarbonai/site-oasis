@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OASIS.bxl · Maquette 3D (étude)</title>
+<meta name="robots" content="noindex" />
+<link rel="preload" href="../assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+  @font-face { font-family: Archivo; src: url(../assets/fonts/archivo-wdth.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
+  :root { --ink: #1c1c1c; --cyan: #7BEEFD; --paper: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: Archivo, Helvetica, Arial, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  .corner { position: fixed; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .tl { top: 20px; left: 24px; } .tr { top: 20px; right: 24px; text-align: right; }
+  .bl { bottom: 20px; left: 24px; } .br { bottom: 20px; right: 24px; text-align: right; }
+  .title { font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+  .title b { font-stretch: 125%; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tools button { font: inherit; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: none; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 11px; cursor: pointer; color: var(--ink); }
+  .tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .labels { position: fixed; inset: 0; pointer-events: none; }
+  .label { position: absolute; transform: translate(-50%, -100%); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+  .label::after { content: ""; display: block; width: 1px; height: 18px; background: var(--ink); margin: 3px auto 0; }
+  .label small { display: block; text-transform: none; letter-spacing: 0; opacity: .7; font-size: 10.5px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; background: var(--cyan); border: 1px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="labels" id="labels"></div>
+<div class="corner tl"><div class="title"><b>OASIS.bxl</b> &nbsp;130 rue Berthelot, Forest</div>Maquette de l'espace public · étude v1</div>
+<div class="corner tr tools">
+  <button data-view="so" aria-pressed="true">Vue sud-ouest</button>
+  <button data-view="se">Vue sud-est</button>
+  <button data-view="ne">Vue nord-est</button>
+  <button data-view="plan">Plan</button>
+  <button id="t-cut" aria-pressed="false">Coupe à 1,2 m</button>
+  <button id="t-roof" aria-pressed="true">Toiture</button>
+  <button id="t-labels" aria-pressed="true">Légendes</button>
+</div>
+<div class="corner bl"><span class="swatch"></span>Partie accessible au public · d'après les plans ArchiCAD (05/11/2026), 1:100</div>
+<div class="corner br">Glisser pour tourner · molette pour zoomer</div>
+<script type="module" src="maquette.js"></script>
+</body>
+</html>
