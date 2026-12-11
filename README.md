@@ -5,6 +5,7 @@ Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : 
 ## Structure
 - `index.html` : chargement, accueil, manifeste, cinq usages (Present, Perform, Gather, Practise, Work), le lieu, le coworking et le contact.
 - `css/style.css` : palette **Pantone 14-4812 Aqua Splash** (`#85CED1`), sarcelle profonde `#0F3B3E` et papier `#EEF5F5`. Typographies : Dela Gothic One et Instrument Sans.
+- `maquette/` : la maquette d'étude (vue seule, 4 vues axo). `model.json` est généré par `build_data.py` à partir des vecteurs du PDF ArchiCAD ; le site charge ce même fichier.
 - `js/scene.js` : la maquette de l'espace public, tirée des plans ArchiCAD de Post Carbon (05/11/2026). Elle comprend la salle d'exposition (12 × 14,79 m, toiture en sheds), la coursive en U, l'escalier, le couloir, le hall d'accueil avec le bar et les sanitaires. Les 40 modules aqua y prennent cinq dispositions.
 - `js/main.js` : le rendu Three.js et l'orchestration au défilement (GSAP ScrollTrigger).
 - `js/vendor/` : three r170, GSAP 3.12.5 et ScrollTrigger, copiés en local (aucun CDN).

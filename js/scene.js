@@ -34,109 +34,89 @@ function mat(color) {
 }
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
 
-// ---------- Architecture ----------
-export function buildArchitecture() {
+// ---------- Architecture: the study model built from the ArchiCAD plan vectors (maquette/model.json) ----------
+// Line-drawing look, after the Atelier Bow-Wow axonometrics: white volumes, ink edges.
+const INK = 0x0F3B3E;
+const lineMat = new THREE.LineBasicMaterial({ color: INK });
+const thinMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.5 });
+const whiteMat = () => new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// A prism whose top follows the heights given per footprint vertex: [[x, z, h], ...]
+function prism(pts, base = 0, topTris = null) {
+  let p = pts.map(([x, z, h]) => [x, z, Math.max(base + 0.001, h)]);
+  let area = 0;
+  for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; area += a[0] * b[1] - b[0] * a[1]; }
+  let tris;
+  if (topTris) {
+    if (area > 0) { const n = p.length; p = p.reverse(); tris = topTris.map((t) => t.map((j) => n - 1 - j)); }
+    else tris = topTris.map((t) => t.slice());
+    tris = tris.map(([a, b, c]) => {
+      const cr = (p[b][0] - p[a][0]) * (p[c][1] - p[a][1]) - (p[b][1] - p[a][1]) * (p[c][0] - p[a][0]);
+      return cr > 0 ? [a, b, c] : [a, c, b];
+    });
+  } else {
+    if (area > 0) p = p.reverse();
+    tris = THREE.ShapeUtils.triangulateShape(p.map(([x, z]) => new THREE.Vector2(x, z)), []);
+  }
+  const pos = [], push = (x, y, z) => pos.push(x, y, z);
+  for (const [a, b, c] of tris) {
+    push(p[a][0], p[a][2], p[a][1]); push(p[c][0], p[c][2], p[c][1]); push(p[b][0], p[b][2], p[b][1]);
+    push(p[a][0], base, p[a][1]); push(p[b][0], base, p[b][1]); push(p[c][0], base, p[c][1]);
+  }
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i], b = p[(i + 1) % p.length];
+    push(a[0], base, a[1]); push(b[0], base, b[1]); push(b[0], b[2], b[1]);
+    push(a[0], base, a[1]); push(b[0], b[2], b[1]); push(a[0], a[2], a[1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  return g;
+}
+function solid(group, g, mat = whiteMat()) {
+  group.add(new THREE.Mesh(g, mat));
+  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), lineMat));
+}
+const flatH = (poly, h) => poly.map(([x, z]) => [x, z, h]);
+const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+
+export function buildArchitecture(data) {
   const group = new THREE.Group();
-  const frags = [];
-  const add = (mesh) => { mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh); frags.push(mesh); return mesh; };
+  const W = data.hall.w, D = data.hall.d;
 
-  // axis-aligned box, optionally cut into pieces of ~step along its long axis
-  function box(x0, x1, y0, y1, z0, z1, color, step = 0) {
-    const along = (x1 - x0) >= (z1 - z0) ? 'x' : 'z';
-    const len = along === 'x' ? x1 - x0 : z1 - z0;
-    const n = step ? Math.max(1, Math.round(len / step)) : 1;
-    for (let i = 0; i < n; i++) {
-      const a = along === 'x' ? [x0 + (len * i) / n, x0 + (len * (i + 1)) / n] : [x0, x1];
-      const b = along === 'z' ? [z0 + (len * i) / n, z0 + (len * (i + 1)) / n] : [z0, z1];
-      const m = new THREE.Mesh(unitBox, mat(color));
-      m.scale.set(a[1] - a[0], y1 - y0, b[1] - b[0]);
-      m.position.set((a[0] + a[1]) / 2, (y0 + y1) / 2, (b[0] + b[1]) / 2);
-      add(m);
-    }
+  // floor of the public zone: one flat white plane with its outline
+  for (const f of data.floor) {
+    const fg = new THREE.ShapeGeometry(new THREE.Shape(f.map(([x, z]) => new THREE.Vector2(x, -z))));
+    fg.rotateX(-Math.PI / 2);
+    group.add(new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })));
+    group.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(f.map(([x, z]) => V3(x, 0, z))), lineMat));
   }
-  // floor tiles
-  function floor(x0, x1, z0, z1, step = 2.5, color = COLORS.floor) {
-    const nx = Math.max(1, Math.round((x1 - x0) / step)), nz = Math.max(1, Math.round((z1 - z0) / step));
-    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++)
-      box(x0 + ((x1 - x0) * i) / nx, x0 + ((x1 - x0) * (i + 1)) / nx, -0.25, 0, z0 + ((z1 - z0) * j) / nz, z0 + ((z1 - z0) * (j + 1)) / nz, color);
-  }
-  // west gable wall of the hall, in strips with sloped tops
-  function gableWall(x0, x1, step = 1.2) {
-    const n = Math.round(HALL.d / step);
-    for (let i = 0; i < n; i++) {
-      const za = (HALL.d * i) / n, zb = (HALL.d * (i + 1)) / n;
-      const s = new THREE.Shape();
-      s.moveTo(za, 0); s.lineTo(zb, 0); s.lineTo(zb, roofH(zb)); s.lineTo(za, roofH(za)); s.closePath();
-      const g = new THREE.ExtrudeGeometry(s, { depth: x1 - x0, bevelEnabled: false });
-      g.rotateY(-Math.PI / 2);              // shape x -> world +z ; extrusion -> world -x
-      const m = new THREE.Mesh(g, mat(COLORS.wall));
-      m.position.set(x1, 0, 0);
-      // recentre geometry so fragments rotate about their own centre
-      g.computeBoundingBox(); const c = new THREE.Vector3(); g.boundingBox.getCenter(c);
-      g.translate(-c.x, -c.y, -c.z); m.position.add(c);
-      add(m);
-    }
-  }
+  // walls, heights from the sections (sawtooth gable, welcome-hall gable, 3.10 m corridor)
+  for (const w of data.walls) solid(group, prism(w.p, 0, w.t || null));
 
-  const T = 0.3, W = HALL.w, D = HALL.d;
-
-  // --- Exhibition hall ---
-  floor(0, W, 0, D);
-  gableWall(-T, 0);                                       // west gable (towards private workshops)
-  // north wall with the double doors to the corridor (opening x 2.06 → 3.75)
-  box(0, 2.06, 0, HALL.eave, -T, 0, COLORS.wall, 1.2);
-  box(2.06, 3.75, 2.3, HALL.eave, -T, 0, COLORS.wall);
-  box(3.75, W + T, 0, HALL.eave, -T, 0, COLORS.wall, 1.4);
-  // south and east walls are cut low, like a model with its front lifted off
-  box(-T, W + T, 0, 0.7, D, D + T, COLORS.wallCut, 2.5);
-  box(W, W + T, 0, 0.7, 0, D, COLORS.wallCut, 2.5);
-
-  // coursive (U-shaped mezzanine), slab in pieces
-  const y0 = MEZZ.y, y1 = MEZZ.y + MEZZ.t;
-  box(0, W, y0, y1, 0, MEZZ.voidZ0, COLORS.slab, 1.5);                  // north
-  box(0, W, y0, y1, MEZZ.voidZ1, D, COLORS.slab, 1.5);                  // south
-  box(MEZZ.voidX1, W, y0, y1, MEZZ.voidZ0, MEZZ.voidZ1, COLORS.slab, 1.65); // east
-  // railings along the void
-  const rail = (x0, x1, z0, z1) => {
-    box(x0, x1, y1 + 1.0, y1 + 1.05, z0, z1, COLORS.rail, 2.5);
-    const len = Math.max(x1 - x0, z1 - z0), n = Math.round(len / 1.25);
-    for (let i = 0; i <= n; i++) {
-      const t = i / n, px = x0 + (x1 - x0) * t, pz = z0 + (z1 - z0) * t;
-      box(px - 0.025, px + 0.025, y1, y1 + 1.0, pz - 0.025, pz + 0.025, COLORS.rail);
-    }
+  // coursive (U-shaped mezzanine) at 2.15 m, with the stair opening in the NE corner
+  const VX = 9.62, VZ0 = 2.422, VZ1 = D - 2.438;
+  const U = [[0, 0], [8.9, 0], [8.9, 1.0], [11.0, 1.0], [11.0, 2.5], [W, 2.5], [W, D], [0, D], [0, VZ1], [VX, VZ1], [VX, VZ0], [0, VZ0]];
+  solid(group, prism(flatH(U, 2.45), 2.15));
+  const r = [], y0 = 2.45, y1 = 3.45;
+  const run = (ax, az, bx, bz) => {
+    r.push(V3(ax, y1, az), V3(bx, y1, bz));
+    const n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 1.5));
+    for (let i = 0; i <= n; i++) { const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t; r.push(V3(x, y0, z), V3(x, y1, z)); }
   };
-  rail(0, MEZZ.voidX1, MEZZ.voidZ0, MEZZ.voidZ0 + 0.05);
-  rail(0, MEZZ.voidX1, MEZZ.voidZ1 - 0.05, MEZZ.voidZ1);
-  rail(MEZZ.voidX1 - 0.05, MEZZ.voidX1, MEZZ.voidZ0, MEZZ.voidZ1);
-  // L-shaped stair in the north-east corner, up to the coursive
-  for (let i = 0; i < 7; i++) box(9.2 + i * 0.3, 9.5 + i * 0.3, 0, (i + 1) * 0.17, 0.05, 1.05, COLORS.slab);
-  for (let i = 0; i < 6; i++) box(11.0, 11.95, 0, 1.19 + (i + 1) * 0.16, 1.1 + i * 0.27, 1.37 + i * 0.27, COLORS.slab);
+  run(0, VZ0, VX, VZ0); run(VX, VZ0, VX, VZ1); run(VX, VZ1, 0, VZ1); run(8.9, 1.0, 11.0, 1.0); run(11.0, 1.0, 11.0, 2.5);
+  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(r), thinMat));
 
-  // --- Corridor from rue Berthelot (north of the hall) ---
-  floor(-14, W, -2.2, -T, 2.6);
-  box(-14, -4.6, 0, 3.1, -2.5, -2.2, COLORS.wall, 2.0);                // north side, west of the welcome hall door
-  box(-4.6, 4.9, 0, 3.1, -2.5, -2.2, COLORS.wall, 2.0);
+  // stair: 12 risers of 0.204 m
+  const R = 0.204, X0 = 9.13, XT = 11.07;
+  const treads = [rect(X0, 0, X0 + 0.3, 1), rect(X0 + 0.3, 0, X0 + 0.6, 1), rect(X0 + 0.6, 0, X0 + 0.9, 1),
+    rect(X0 + 0.9, 0, 10.6, 1), rect(10.6, 0, XT, 1), rect(XT, 0, W, 1)];
+  for (let i = 0; i < 5; i++) treads.push(rect(XT, 1 + i * 0.3, W, 1.3 + i * 0.3));
+  treads.forEach((t, i) => solid(group, prism(flatH(t, (i + 1) * R), 0)));
 
-  // --- Welcome hall: bar + chill zone, 60 m², 7 m high ---
-  const hall2 = new THREE.Group(); hall2.rotation.y = 0.1; hall2.position.set(-8.8, 0, -5.4);
-  group.add(hall2);
-  const g0 = frags.length;
-  floor(-4.1, 4.1, -3.4, 3.4, 2.1);
-  box(-4.4, 4.4, 0, 4.4, -3.7, -3.4, COLORS.wall, 1.8);                 // north
-  box(-4.4, -4.1, 0, 4.4, -3.4, 3.4, COLORS.wall, 1.7);                 // west
-  box(4.1, 4.4, 0, 1.2, -3.4, 3.4, COLORS.wallCut, 1.7);                // east (cut)
-  box(-2.6, 0.2, 0, 1.1, -2.9, -2.2, COLORS.bar);                       // the bar
-  box(0.8, 2.8, 0, 0.45, -1.0, 0.0, COLORS.slab);                       // lounge sofa
-  box(0.8, 2.8, 0.45, 0.85, -1.05, -0.8, COLORS.slab);
-  for (const m of frags.slice(g0)) { group.remove(m); hall2.add(m); }
-
-  // --- Toilets block (east end of the corridor) ---
-  floor(4.9, W, -4.1, -2.5, 1.8);
-  box(4.9, W + T, 0, 2.6, -4.4, -4.1, COLORS.wall, 1.8);
-  box(9.2, 9.3, 0, 2.2, -4.1, -2.5, COLORS.wall);
-  box(10.6, 10.7, 0, 2.2, -4.1, -2.5, COLORS.wall);
-
-  return { group, frags };
+  // the bar in the welcome hall
+  solid(group, prism(flatH(data.bar, 1.1), 0), new THREE.MeshBasicMaterial({ color: 0xE6F2F3, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+  return { group };
 }
 
 function rand(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -220,7 +200,8 @@ export function buildFurniture() {
   const pieces = [];
   for (let i = 0; i < N; i++) {
     const m = new THREE.Mesh(unitBox, new THREE.MeshStandardMaterial({ color: COLORS.aqua, roughness: 0.75 }));
-    m.castShadow = true; m.receiveShadow = true;
+    m.castShadow = false; m.receiveShadow = false;
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(unitBox), new THREE.LineBasicMaterial({ color: 0x0F3B3E })));
     group.add(m); pieces.push(m);
   }
   return { group, pieces };

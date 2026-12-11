@@ -16,6 +16,9 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
+// when the view closes in on the hall, a vertical section plane slides in and leaves only the hall (keeps the text column clear)
+const cutPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 60);
+renderer.clippingPlanes = [cutPlane];
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -200, 400);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9FD3D5, 1.5));
@@ -27,7 +30,8 @@ Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, n
 sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
 scene.add(sun); scene.add(sun.target); sun.target.position.set(0, 0, 3);
 
-const arch = buildArchitecture();
+const modelData = await (await fetch('maquette/model.json')).json();
+const arch = buildArchitecture(modelData);
 const furn = buildFurniture();
 scene.add(arch.group, furn.group);
 
@@ -43,8 +47,8 @@ const S = {
 
 // camera framings
 const VIEW = {
-  far:  { target: new THREE.Vector3(-1.5, 2.2, 3.0), size: 29, az: 0.72 },
-  near: { target: new THREE.Vector3(4.6, 3.2, 6.6), size: 28, az: 0.6 },
+  far:  { target: new THREE.Vector3(-9.0, 1.6, 1.5), size: 47, az: -0.72, el: 0.62 },
+  near: { target: new THREE.Vector3(3.6, 2.0, 7.6), size: 31, az: -0.62, el: 0.9 },
 };
 const tmpT = new THREE.Vector3();
 function placeCamera() {
@@ -54,7 +58,7 @@ function placeCamera() {
   let size = lerp(VIEW.far.size, VIEW.near.size, k);
   if (aspect < 0.8) size *= 1.25 / Math.max(aspect, 0.45) * 0.8;         // portrait: fit the width
   const az = lerp(VIEW.far.az, VIEW.near.az, k) + S.spin + S.pointerX * 0.05;
-  const el = 0.62 + S.pointerY * 0.03;
+  const el = lerp(VIEW.far.el, VIEW.near.el, k) + S.pointerY * 0.03;
   camera.position.set(tmpT.x + Math.sin(az) * 60 * Math.cos(el), tmpT.y + Math.sin(el) * 60, tmpT.z + Math.cos(az) * 60 * Math.cos(el));
   camera.lookAt(tmpT);
   camera.top = size / 2; camera.bottom = -size / 2;
@@ -63,13 +67,15 @@ function placeCamera() {
   const shift = aspect > 1.1 ? lerp(0.15, 0.16, k) : 0;
   if (shift) camera.setViewOffset(w, h, -w * shift, h * (k ? 0.02 : -0.02), w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
+  cutPlane.constant = lerp(60, 0.45, smooth(0.35, 1, k));
 }
 
 // ---------- Per-frame pose ----------
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 // The room simply appears: a soft fade and a short rise, no fragments flying.
 const allMats = new Set();
-arch.group.traverse((o) => { if (o.isMesh) allMats.add(o.material); });
+arch.group.traverse((o) => { if (o.material) allMats.add(o.material); });
+furn.group.traverse((o) => { if (o.material) allMats.add(o.material); });
 furn.pieces.forEach((m) => allMats.add(m.material));
 let lastAppear = -1;
 function poseArchitecture() {
