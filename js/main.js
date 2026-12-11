@@ -35,6 +35,7 @@ scene.add(arch.group, furn.group);
 const S = {
   appear: 0,        // 0 = hidden, 1 = room fully shown (intro fade-in)
   dim: 0,           // 1 = room faded back behind the manifesto lines
+  spin: 0,          // gentle extra rotation while scrolling down
   stage: 0,         // 0..4 = Present, Perform, Gather, Practise, Work
   cam: 0,           // 0 = whole place (hero), 1 = close on the hall (uses)
   pointerX: 0, pointerY: 0,
@@ -52,7 +53,7 @@ function placeCamera() {
   tmpT.lerpVectors(VIEW.far.target, VIEW.near.target, k);
   let size = lerp(VIEW.far.size, VIEW.near.size, k);
   if (aspect < 0.8) size *= 1.25 / Math.max(aspect, 0.45) * 0.8;         // portrait: fit the width
-  const az = lerp(VIEW.far.az, VIEW.near.az, k) + S.pointerX * 0.05;
+  const az = lerp(VIEW.far.az, VIEW.near.az, k) + S.spin + S.pointerX * 0.05;
   const el = 0.62 + S.pointerY * 0.03;
   camera.position.set(tmpT.x + Math.sin(az) * 60 * Math.cos(el), tmpT.y + Math.sin(el) * 60, tmpT.z + Math.cos(az) * 60 * Math.cos(el));
   camera.lookAt(tmpT);
@@ -72,7 +73,7 @@ arch.group.traverse((o) => { if (o.isMesh) allMats.add(o.material); });
 furn.pieces.forEach((m) => allMats.add(m.material));
 let lastAppear = -1;
 function poseArchitecture() {
-  canvas.style.opacity = S.dim > 0 ? 1 - 0.85 * S.dim : '';   // whole picture recedes behind the manifesto, no x-ray
+  canvas.style.opacity = S.dim > 0 ? 1 - 0.6 * S.dim : '';   // whole picture recedes behind the manifesto, no x-ray
   if (S.appear === lastAppear) return;
   lastAppear = S.appear;
   const a = ease(clamp(S.appear));
@@ -155,6 +156,7 @@ function setupScroll() {
       const p = st.progress;
       S.cam = 0;
       S.dim = smooth(0.12, 0.3, p) * (1 - smooth(0.85, 1, p));
+      S.spin = smooth(0.1, 0.9, p) * 0.9;
       lines.forEach((l, i) => {
         const v = smooth(0.25 + i * 0.16, 0.38 + i * 0.16, p) * (1 - smooth(0.9, 1, p));
         l.style.opacity = v; l.style.transform = `translateY(${(1 - v) * 1.5}rem)`;
@@ -168,6 +170,7 @@ function setupScroll() {
     onUpdate: (st) => {
       const p = st.progress;
       S.dim = 0;
+      S.spin = 0.9 * (1 - smooth(0.04, 0.16, p));
       S.cam = smooth(0.04, 0.18, p);
       S.stage = clamp((p - 0.18) / 0.78) * 4;
       const idx = Math.min(4, Math.round(S.stage));
