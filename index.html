@@ -40,6 +40,7 @@
     <a href="#uses">Uses</a>
     <a href="#room">The room</a>
     <a href="#work">Coworking</a>
+    <a href="#agenda">Agenda</a>
     <a href="#open-call">Open call</a>
     <a href="#contact" class="top__cta">Book a visit</a>
   </nav>
@@ -170,6 +171,21 @@
     </div>
   </section>
 
+  <!-- 7. Agenda + links, read live from the OASIS.bxl Linktree (single source) -->
+  <section class="agenda" id="agenda" aria-labelledby="agenda-title">
+    <div class="agenda__head">
+      <p class="agenda__kicker">Agenda</p>
+      <h2 id="agenda-title">What&rsquo;s on.</h2>
+    </div>
+    <ol class="agenda__next js-agenda-next" aria-label="Upcoming events"></ol>
+    <p class="agenda__empty js-agenda-empty" hidden>New dates are on their way. Follow <a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a> or join the newsletter below to hear first.</p>
+    <div class="agenda__past">
+      <h3>Past events</h3>
+      <ul class="js-agenda-past"></ul>
+    </div>
+    <div class="agenda__links js-agenda-links"></div>
+  </section>
+
 </main>
 
 <!-- 6. Contact -->
@@ -189,6 +205,7 @@
 <noscript><style>.loader{display:none}.stage{display:none}body.is-loading{overflow:auto}</style></noscript>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/agenda.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
