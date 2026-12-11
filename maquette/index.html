@@ -27,6 +27,14 @@
   .label small { display: block; text-transform: none; letter-spacing: 0; opacity: .7; font-size: 10.5px; }
   .swatch { display: inline-block; width: 10px; height: 10px; background: var(--cyan); border: 1px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
   body.print .tools, body.print .br { display: none; }
+  .zoom, .embed-only { display: none; }
+  body.embed canvas { touch-action: pan-y; }
+  body.embed .tl, body.embed .no-embed { display: none; }
+  body.embed .zoom { display: flex; gap: 6px; position: fixed; bottom: 46px; right: 24px; }
+  body.embed .embed-only { display: inline; }
+  .zoom button { font: inherit; font-size: 16px; line-height: 1; width: 34px; height: 34px; background: #fff; border: 1px solid var(--ink); border-radius: 999px; cursor: pointer; color: var(--ink); }
+  .br a { color: inherit; }
+  @media (max-width: 700px) { body.embed .bl { display: none; } .tools button { padding: 5px 9px; font-size: 10px; } }
 </style>
 <script type="importmap">{ "imports": { "three": "../js/vendor/three.module.min.js" } }</script>
 </head>
@@ -45,7 +53,8 @@
   <button id="t-labels" aria-pressed="true">Légendes</button>
 </div>
 <div class="corner bl"><span class="swatch"></span>Partie accessible au public · d'après les plans ArchiCAD (05/11/2026), 1:100</div>
-<div class="corner br">Glisser pour tourner · molette pour zoomer</div>
+<div class="zoom"><button id="z-out" aria-label="Dézoomer">−</button><button id="z-in" aria-label="Zoomer">+</button></div>
+<div class="corner br"><span class="no-embed">Glisser pour tourner · molette pour zoomer</span><span class="embed-only">Glisser pour tourner · + / − pour zoomer · <a href="/maquette/" target="_blank" rel="noopener">plein écran ↗</a></span></div>
 <script type="module" src="maquette.js"></script>
 </body>
 </html>

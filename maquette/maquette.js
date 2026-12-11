@@ -219,7 +219,10 @@ canvas.addEventListener('pointermove', (e) => {
   drag = { x: e.clientX, y: e.clientY }; setPressed(null);
 });
 canvas.addEventListener('pointerup', () => (drag = null));
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.zoom = Math.min(4, Math.max(0.5, cam.zoom * Math.exp(-e.deltaY * 0.001))); }, { passive: false });
+const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+if (EMBED) document.body.classList.add('embed');
+// in the site, the wheel keeps scrolling the page; pinch (ctrl+wheel) or the +/- buttons zoom
+canvas.addEventListener('wheel', (e) => { if (EMBED && !e.ctrlKey) return; e.preventDefault(); cam.zoom = Math.min(4, Math.max(0.5, cam.zoom * Math.exp(-e.deltaY * 0.001))); }, { passive: false });
 
 const viewBtns = [...document.querySelectorAll('[data-view]')];
 function setPressed(btn) { viewBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn)); }
@@ -227,6 +230,9 @@ viewBtns.forEach((b) => b.addEventListener('click', () => { [cam.taz, cam.tel] =
 const toggle = (id, key) => document.getElementById(id).addEventListener('click', (e) => {
   S[key] = !S[key]; e.currentTarget.setAttribute('aria-pressed', S[key]); if (key !== 'labels') build();
 });
+const zoomBy = (f) => (cam.zoom = Math.min(4, Math.max(0.5, cam.zoom * f)));
+document.getElementById('z-in')?.addEventListener('click', () => zoomBy(1.25));
+document.getElementById('z-out')?.addEventListener('click', () => zoomBy(0.8));
 toggle('t-cut', 'cut'); toggle('t-roof', 'roof'); toggle('t-labels', 'labels');
 
 // deep links for snapshots: ?view=se&cut=1&roof=0&labels=0

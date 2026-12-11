@@ -267,3 +267,8 @@ main, .contact { position: relative; z-index: 1; }
 .agenda__links a { text-decoration: none; }
 .agenda__links a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .agenda__links { grid-template-columns: 1fr; } .agenda__past li a { grid-template-columns: 1fr auto; } .agenda__past li span { grid-column: 1 / -1; } }
+
+/* Explorable 3D model (same viewer as /maquette/) */
+.explore { margin: clamp(3rem, 6vw, 5rem) 0; }
+.explore iframe { display: block; width: 100%; height: min(78vh, 760px); min-height: 460px; border: 1px solid var(--ink); background: #fff; }
+.explore figcaption { margin-top: .8rem; font-size: .85rem; max-width: 70ch; }
