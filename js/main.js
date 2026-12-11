@@ -33,11 +33,10 @@ scene.add(arch.group, furn.group);
 
 // ---------- Shared state driven by intro + scroll ----------
 const S = {
-  explode: 1,       // 0 = room assembled, 1 = in pieces
+  appear: 0,        // 0 = hidden, 1 = room fully shown (intro fade-in)
+  dim: 0,           // 1 = room faded back behind the manifesto lines
   stage: 0,         // 0..4 = Present, Perform, Gather, Practise, Work
-  scatter: 1,       // furniture thrown in the air (intro)
   cam: 0,           // 0 = whole place (hero), 1 = close on the hall (uses)
-  spin: 0,          // extra azimuth while the room is apart
   pointerX: 0, pointerY: 0,
 };
 
@@ -51,9 +50,9 @@ function placeCamera() {
   const w = innerWidth, h = innerHeight, aspect = w / h;
   const k = S.cam;
   tmpT.lerpVectors(VIEW.far.target, VIEW.near.target, k);
-  let size = lerp(VIEW.far.size, VIEW.near.size, k) * (1 + S.explode * 0.45);
+  let size = lerp(VIEW.far.size, VIEW.near.size, k);
   if (aspect < 0.8) size *= 1.25 / Math.max(aspect, 0.45) * 0.8;         // portrait: fit the width
-  const az = lerp(VIEW.far.az, VIEW.near.az, k) + S.spin + S.pointerX * 0.05;
+  const az = lerp(VIEW.far.az, VIEW.near.az, k) + S.pointerX * 0.05;
   const el = 0.62 + S.pointerY * 0.03;
   camera.position.set(tmpT.x + Math.sin(az) * 60 * Math.cos(el), tmpT.y + Math.sin(el) * 60, tmpT.z + Math.cos(az) * 60 * Math.cos(el));
   camera.lookAt(tmpT);
@@ -67,13 +66,23 @@ function placeCamera() {
 
 // ---------- Per-frame pose ----------
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// The room simply appears: a soft fade and a short rise, no fragments flying.
+const allMats = new Set();
+arch.group.traverse((o) => { if (o.isMesh) allMats.add(o.material); });
+furn.pieces.forEach((m) => allMats.add(m.material));
+let lastAppear = -1;
 function poseArchitecture() {
-  for (const m of arch.frags) {
-    const { home, away, delay } = m.userData;
-    const e = ease(clamp((S.explode - delay * 0.6) / 0.7));
-    m.position.lerpVectors(home.p, away.p, e);
-    m.rotation.set(lerp(home.r.x, away.r.x, e), lerp(home.r.y, away.r.y, e), lerp(home.r.z, away.r.z, e));
+  canvas.style.opacity = S.dim > 0 ? 1 - 0.85 * S.dim : '';   // whole picture recedes behind the manifesto, no x-ray
+  if (S.appear === lastAppear) return;
+  lastAppear = S.appear;
+  const a = ease(clamp(S.appear));
+  const fading = a < 1;
+  for (const m of allMats) {
+    if (m.transparent !== fading) { m.transparent = fading; m.needsUpdate = true; }
+    m.opacity = a;
   }
+  arch.group.position.y = (1 - a) * -1.2;
+  furn.group.position.y = (1 - a) * -1.2;
 }
 const pA = new THREE.Vector3(), pB = new THREE.Vector3();
 const aqua = new THREE.Color(COLORS.aqua), people = new THREE.Color(COLORS.people);
@@ -85,17 +94,10 @@ function poseFurniture() {
     const tk = reduce ? t : ease(clamp((t * 1.5) - (k / PIECES) * 0.5));
     pA.set(a[0], a[1] + a[4] / 2, a[2]); pB.set(b[0], b[1] + b[4] / 2, b[2]);
     m.position.lerpVectors(pA, pB, tk);
-    if (pA.distanceTo(pB) > 0.5) m.position.y += Math.sin(Math.PI * tk) * 1.6;   // lift, carry, set down
+    if (pA.distanceTo(pB) > 0.5) m.position.y += Math.sin(Math.PI * tk) * 0.6;   // slight lift while moving
     m.scale.set(lerp(a[3], b[3], tk), lerp(a[4], b[4], tk), lerp(a[5], b[5], tk));
     m.rotation.set(0, lerp(a[6], b[6], tk), 0);
     m.material.color.copy((tk < 0.5 ? a[7] : b[7]) === 'people' ? people : aqua);
-    // scattered in the air during the intro and while the room is apart
-    const sc = Math.max(S.scatter, S.explode);
-    if (sc > 0) {
-      const s = m.userData.scatter, e = ease(clamp((sc - (k / PIECES) * 0.3) / 0.7));
-      m.position.lerp(s.p, e);
-      m.rotation.y += s.r * e; m.rotation.x = s.r * 0.5 * e;
-    }
   }
 }
 
@@ -132,11 +134,8 @@ const tick = setInterval(() => {
 function start() {
   document.querySelector('.loader').classList.add('is-done');
   document.body.classList.remove('is-loading');
-  if (reduce || !window.gsap) { S.explode = 0; S.scatter = 0; }
-  else {
-    gsap.to(S, { explode: 0, duration: 2.4, ease: 'power3.out' });
-    gsap.to(S, { scatter: 0, duration: 2.0, delay: 0.9, ease: 'power3.out' });
-  }
+  if (reduce || !window.gsap) S.appear = 1;
+  else gsap.to(S, { appear: 1, duration: 1.6, ease: 'power2.out' });
   setupScroll();
 }
 frame();
@@ -149,14 +148,13 @@ function setupScroll() {
   const uses = [...document.querySelectorAll('.use')];
   const num = document.querySelector('.js-use-num'), bar = document.querySelector('.js-use-bar');
 
-  // hero → manifesto: the room comes apart while the three lines arrive
+  // hero → manifesto: the room stays put while the three lines arrive
   ScrollTrigger.create({
     trigger: '.manifesto', start: 'top bottom', end: 'bottom bottom', scrub: true,
     onUpdate: (st) => {
       const p = st.progress;
-      if (!gsap.isTweening(S)) S.explode = smooth(0.12, 0.7, p);
-      S.spin = smooth(0.1, 0.9, p) * 0.9;
       S.cam = 0;
+      S.dim = smooth(0.12, 0.3, p) * (1 - smooth(0.85, 1, p));
       lines.forEach((l, i) => {
         const v = smooth(0.25 + i * 0.16, 0.38 + i * 0.16, p) * (1 - smooth(0.9, 1, p));
         l.style.opacity = v; l.style.transform = `translateY(${(1 - v) * 1.5}rem)`;
@@ -164,13 +162,12 @@ function setupScroll() {
     },
   });
 
-  // uses: the room reassembles around the hall, then the modules rearrange five times
+  // uses: the view closes in on the hall, then the modules show the five configurations
   ScrollTrigger.create({
     trigger: '.uses', start: 'top bottom', end: 'bottom bottom', scrub: true,
     onUpdate: (st) => {
       const p = st.progress;
-      S.explode = 1 - smooth(0.04, 0.16, p);
-      S.spin = 0.9 * (1 - smooth(0.04, 0.16, p));
+      S.dim = 0;
       S.cam = smooth(0.04, 0.18, p);
       S.stage = clamp((p - 0.18) / 0.78) * 4;
       const idx = Math.min(4, Math.round(S.stage));

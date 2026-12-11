@@ -1,6 +1,6 @@
 # Site OASIS.bxl
 
-Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : une maquette 3D isométrique de l'espace public qui se monte, se démonte puis se réorganise au défilement. Il est hébergé sur Vercel et déployé automatiquement à chaque commit sur `main`.
+Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : une maquette 3D isométrique de l'espace public qui apparaît en fondu, puis montre au défilement les cinq configurations de la salle. Il est hébergé sur Vercel et déployé automatiquement à chaque commit sur `main`.
 
 ## Structure
 - `index.html` : chargement, accueil, manifeste, cinq usages (Present, Perform, Gather, Practise, Work), le lieu, le coworking et le contact.

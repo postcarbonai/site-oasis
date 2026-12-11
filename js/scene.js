@@ -34,7 +34,7 @@ function mat(color) {
 }
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
 
-// ---------- Architecture as fragments (so the room can come apart) ----------
+// ---------- Architecture ----------
 export function buildArchitecture() {
   const group = new THREE.Group();
   const frags = [];
@@ -136,22 +136,6 @@ export function buildArchitecture() {
   box(9.2, 9.3, 0, 2.2, -4.1, -2.5, COLORS.wall);
   box(10.6, 10.7, 0, 2.2, -4.1, -2.5, COLORS.wall);
 
-  // exploded pose for every fragment: pushed out from the centre, lifted, spun
-  group.updateMatrixWorld(true);
-  const centre = new THREE.Vector3(2, 0, 4);
-  frags.forEach((m, i) => {
-    const wp = new THREE.Vector3(); m.getWorldPosition(wp);
-    const dir = wp.clone().sub(centre); dir.y = 0; if (dir.lengthSq() < 0.01) dir.set(1, 0, 0);
-    dir.normalize();
-    const r = rand(i + 1);
-    m.userData.home = { p: m.position.clone(), r: m.rotation.clone() };
-    m.userData.away = {
-      p: m.position.clone().add(dir.multiplyScalar(6 + r * 14)).add(new THREE.Vector3(0, 4 + rand(i + 7) * 16, 0)),
-      r: new THREE.Euler((rand(i + 3) - 0.5) * 3, (rand(i + 5) - 0.5) * 3, (rand(i + 9) - 0.5) * 3),
-    };
-    m.userData.delay = rand(i + 11) * 0.35;
-  });
-
   return { group, frags };
 }
 
@@ -237,10 +221,6 @@ export function buildFurniture() {
   for (let i = 0; i < N; i++) {
     const m = new THREE.Mesh(unitBox, new THREE.MeshStandardMaterial({ color: COLORS.aqua, roughness: 0.75 }));
     m.castShadow = true; m.receiveShadow = true;
-    m.userData.scatter = {
-      p: new THREE.Vector3((rand(i + 40) - 0.5) * 30, 6 + rand(i + 41) * 14, (rand(i + 42) - 0.5) * 30),
-      r: (rand(i + 43) - 0.5) * 6,
-    };
     group.add(m); pieces.push(m);
   }
   return { group, pieces };
