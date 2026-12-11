@@ -22,14 +22,24 @@ const ghost = new THREE.LineDashedMaterial({ color: INK, dashSize: 0.25, gapSize
 const ctxMat = new THREE.LineBasicMaterial({ color: 0x9a9a9a });
 
 // A prism whose top follows given heights per footprint vertex: [[x, z, h], ...]
-function prism(pts, base = 0, cut = Infinity) {
+function prism(pts, base = 0, cut = Infinity, topTris = null) {
   let p = pts.map(([x, z, h]) => [x, z, Math.max(base + 0.001, Math.min(h, cut))]);
   // CCW in (x, -z) so faces point outwards
   let area = 0;
   for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; area += a[0] * b[1] - b[0] * a[1]; }
-  if (area > 0) p = p.reverse();
-  const v2 = p.map(([x, z]) => new THREE.Vector2(x, z));
-  const tris = THREE.ShapeUtils.triangulateShape(v2, []);
+  let tris;
+  if (topTris) {
+    if (area > 0) { const n = p.length; p = p.reverse(); tris = topTris.map((t) => t.map((j) => n - 1 - j)); }
+    else tris = topTris.map((t) => t.slice());
+    // orient each triangle so its normal points up
+    tris = tris.map(([a, b, c]) => {
+      const cr = (p[b][0] - p[a][0]) * (p[c][1] - p[a][1]) - (p[b][1] - p[a][1]) * (p[c][0] - p[a][0]);
+      return cr > 0 ? [a, b, c] : [a, c, b];
+    });
+  } else {
+    if (area > 0) p = p.reverse();
+    tris = THREE.ShapeUtils.triangulateShape(p.map(([x, z]) => new THREE.Vector2(x, z)), []);
+  }
   const pos = [];
   const push = (x, y, z) => pos.push(x, y, z);
   for (const [a, b, c] of tris) {
@@ -63,7 +73,7 @@ function segs(list, mat) {
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 let model;
-const S = { cut: false, roof: true, labels: true };
+const S = { cut: false, roof: false, labels: true };
 
 function build() {
   if (model) scene.remove(model);
@@ -71,16 +81,15 @@ function build() {
   const cut = S.cut ? 1.2 : Infinity;
 
   // floor of the public zone, in OASIS cyan
-  for (const f of data.floor) model.add(solid(prism(flat(f, 0), -0.25), floorMat));
-
-  // context: the rest of the building as a footprint, drawn in grey on the ground
-  for (const [poly] of data.ctx) {
-    const pts = poly.map(([x, z]) => V(x, 0.01, z));
-    model.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), ctxMat));
+  for (const f of data.floor) {
+    const sh = new THREE.Shape(f.map(([x, z]) => new THREE.Vector2(x, -z)));
+    const fg = new THREE.ShapeGeometry(sh); fg.rotateX(-Math.PI / 2);
+    model.add(new THREE.Mesh(fg, floorMat));
+    model.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(f.map(([x, z]) => V(x, 0, z))), line));
   }
 
   // walls (heights follow the sections: sawtooth gable, welcome-hall gable, 3.10 m corridor)
-  for (const w of data.walls) model.add(solid(prism(w.p, 0, cut)));
+  for (const w of data.walls) model.add(solid(prism(w.p, 0, cut, w.t || null)));
 
   // coursive (U-shaped mezzanine) at 2.15 m, 0.30 m thick, with the stair opening in the NE corner
   if (!S.cut) {
@@ -90,8 +99,8 @@ function build() {
     // railings: top rail + posts, as a drawing would show them
     const r = [], y0 = 2.45, y1 = 3.45;
     const run = (ax, az, bx, bz) => {
-      r.push([V(ax, y1, az), V(bx, y1, bz)], [V(ax, y1 - 0.06, az), V(bx, y1 - 0.06, bz)]);
-      const n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 0.6));
+      r.push([V(ax, y1, az), V(bx, y1, bz)]);
+      const n = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 1.5));
       for (let i = 0; i <= n; i++) { const t = i / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t; r.push([V(x, y0, z), V(x, y1, z)]); }
     };
     run(0, VZ0, VX, VZ0); run(VX, VZ0, VX, VZ1); run(VX, VZ1, 0, VZ1);
