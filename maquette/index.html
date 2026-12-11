@@ -26,6 +26,7 @@
   .label::after { content: ""; display: block; width: 1px; height: 18px; background: var(--ink); margin: 3px auto 0; }
   .label small { display: block; text-transform: none; letter-spacing: 0; opacity: .7; font-size: 10.5px; }
   .swatch { display: inline-block; width: 10px; height: 10px; background: var(--cyan); border: 1px solid var(--ink); vertical-align: -1px; margin-right: 6px; }
+  body.print .tools, body.print .br { display: none; }
 </style>
 <script type="importmap">{ "imports": { "three": "../js/vendor/three.module.min.js" } }</script>
 </head>
@@ -37,6 +38,7 @@
   <button data-view="so" aria-pressed="true">Vue sud-ouest</button>
   <button data-view="se">Vue sud-est</button>
   <button data-view="ne">Vue nord-est</button>
+  <button data-view="no">Vue nord-ouest</button>
   <button data-view="plan">Plan</button>
   <button id="t-cut" aria-pressed="false">Coupe à 1,2 m</button>
   <button id="t-roof" aria-pressed="true">Toiture</button>

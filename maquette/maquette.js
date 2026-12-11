@@ -169,7 +169,7 @@ function placeLabels() {
 }
 
 // ---------- camera: axonometric, turned by dragging ----------
-const VIEWS = { so: [-0.72, 0.62], se: [0.62, 0.62], ne: [2.45, 0.66], plan: [0, Math.PI / 2 - 0.001] };
+const VIEWS = { so: [-0.72, 0.62], se: [0.62, 0.62], ne: [2.45, 0.66], no: [-2.42, 0.66], plan: [0, Math.PI / 2 - 0.001] };
 const cam = { az: VIEWS.so[0], el: VIEWS.so[1], zoom: 1, taz: VIEWS.so[0], tel: VIEWS.so[1] };
 const target = new THREE.Vector3(-11.0, 1.5, 2.8);
 function placeCamera() {
@@ -181,6 +181,25 @@ function placeCamera() {
   if (cam.el > 1.5) camera.up.set(0, 0, -1);
   camera.lookAt(target);
   camera.top = size / 2; camera.bottom = -size / 2; camera.left = -size * aspect / 2; camera.right = size * aspect / 2;
+  camera.updateProjectionMatrix();
+  if (document.body.classList.contains('print') && model) fitToModel(aspect);
+}
+// print mode: frame the model tightly, centred, with a margin for the title block
+const box = new THREE.Box3(), corner = new THREE.Vector3();
+function fitToModel(aspect) {
+  camera.updateMatrixWorld(); model.updateMatrixWorld(true);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  model.traverse((o) => {
+    const pos = o.geometry?.attributes?.position; if (!pos) return;
+    for (let i = 0; i < pos.count; i++) {
+      corner.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld).applyMatrix4(camera.matrixWorldInverse);
+      x0 = Math.min(x0, corner.x); x1 = Math.max(x1, corner.x); y0 = Math.min(y0, corner.y); y1 = Math.max(y1, corner.y);
+    }
+  });
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  let w = (x1 - x0) * 1.12, h = (y1 - y0) * 1.22;
+  if (w / h > aspect) h = w / aspect; else w = h * aspect;
+  camera.left = cx - w / 2; camera.right = cx + w / 2; camera.top = cy + h / 2; camera.bottom = cy - h / 2;
   camera.updateProjectionMatrix();
 }
 let drag = null;
@@ -210,4 +229,5 @@ function resize() { renderer.setSize(innerWidth, innerHeight, false); }
 addEventListener('resize', resize); resize();
 build();
 (function frame() { placeCamera(); renderer.render(scene, camera); placeLabels(); requestAnimationFrame(frame); })();
+if (q.get('print') === '1') document.body.classList.add('print');
 document.body.dataset.ready = '1';
