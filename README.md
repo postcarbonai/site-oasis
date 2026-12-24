@@ -23,3 +23,7 @@ Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : 
 - Textes : press kit OASIS.bxl (27 août 2026) et fiche technique ; traduction française maison.
 - `assets/v2/` : photos du Drive OASIS. Les quatre `h-*.webp` sont recalées sur le même point de vue.
 - La version précédente reste en ligne sur `main`.
+
+## Loading page and beta
+- `js/loader.js`: loading page of maquette v2 (section of the hall, then slats rolling up). Real loading progress, skipped by a click or a key.
+- Branch `beta-carres`: separate beta proposal (`css/beta.css`, `js/beta.js`), served as `index.html` on that branch. Captions of the photo mosaic are in `INFO`, colours at the top of `css/beta.css`.

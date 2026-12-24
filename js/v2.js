@@ -7,38 +7,7 @@ let L = 0;
 try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('oasis-lang')) === 'fr' ? 1 : 0; } catch {}
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
-/* ---------- Hero: aligned photos, revealed slat by slat ---------- */
-const hero = $('.hero'), hc = $('.hero canvas'), hx = hc.getContext('2d'), shots = ['h-empty', 'h-carpet', 'h-cocktail', 'h-market'];
-const imgs = shots.map((n) => { const i = new Image(); i.src = src(n); i.onload = () => { heroDirty = true; tick(); }; return i; });
-let heroDirty = true, hw = 0, hh = 0, state = -1, auto = 0, autoT = null;
-function sizeHero() { const r = hc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); hw = hc.width = Math.round(r.width * d); hh = hc.height = Math.round(r.height * d); heroDirty = true; }
-function cover(im, clip) {
-  if (!im.complete || !im.naturalWidth) return;
-  const s = Math.max(hw / im.naturalWidth, hh / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-  if (clip) { hx.save(); hx.beginPath(); hx.rect(...clip); hx.clip(); }
-  hx.drawImage(im, (hw - w) * .56, (hh - h) * .74, w, h);
-  if (clip) hx.restore();
-}
-function drawHero(p) {
-  const n = shots.length - 1, x = clamp(p) * n, i = Math.min(n - 1, Math.floor(x)), f = clamp((x - i - .22) / .56);
-  cover(imgs[i]);
-  if (f > 0) {
-    const K = hw / hh < .9 ? 7 : 15, sw = hw / K;
-    for (let j = 0; j < K; j++) {
-      const q = calm ? (f > .5 ? 1 : 0) : ease(clamp(f * 1.7 - (j / K) * .7)); if (!q) continue;
-      const h = hh * q, y = j % 2 ? hh - h : 0, X = Math.floor(j * sw), W = Math.ceil(sw) + 1;
-      cover(imgs[i + 1], [X, y, W, h]);
-      if (q < 1) { hx.fillStyle = '#7BEEFD'; hx.fillRect(X, j % 2 ? y : h - 3, W, Math.max(3, hh * .006)); }
-    }
-  }
-  const s = f > .5 ? i + 1 : i;
-  if (s !== state) { state = s; $$('.roll i').forEach((e, k) => { e.className = k === s ? 'is-on' : k < s ? 'is-out' : ''; }); $$('.ticks button').forEach((b, k) => { b.classList.toggle('is-on', k === s); b.setAttribute('aria-pressed', k === s); }); }
-}
-const heroP = () => { const r = hero.getBoundingClientRect(); return clamp((64 - r.top) / (r.height - innerHeight)); };
-let queued = false;
-function tick() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; const r = hero.getBoundingClientRect(); if (r.bottom > 0 || heroDirty) { heroDirty = false; drawHero(heroP()); } }); }
-addEventListener('scroll', tick, { passive: true });
-$$('.ticks button').forEach((b) => b.addEventListener('click', () => { const r = hero.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 64 + (r.height - innerHeight) * (+b.dataset.i / 3), behavior: calm ? 'auto' : 'smooth' }); }));
+let auto = 0, autoT = null;
 
 /* ---------- Axonometric: real hall (12.05 x 14.79 m), moving furniture ---------- */
 const HW = 12.05, HD = 14.79, SAW = [[0, 6.04], [1.5, 7.68], [7.3, 4.97], [9.39, 7.68], [14.79, 4.84]], MY = 2.15, MT = .3, VX = 9.48, Z0 = 2.42, Z1 = 12.35, N = 96;
@@ -109,7 +78,7 @@ function label() {
   c.href = 'mailto:info.oasisbxl@gmail.com?subject=' + encodeURIComponent((L ? 'Projet à OASIS.bxl : ' : 'Project at OASIS.bxl: ') + l.n[L]);
 }
 function pick(i, first) {
-  if (i === cur && !first) return; if (!first) prev = cur; cur = i; mt = first ? 1 : 0; axoDirty = true; label();
+  if (i === cur && !first) return; if (!first) prev = cur; cur = i; mt = first ? 1 : 0; axoDirty = true; label(); $('.layouts').dataset.k = i;
   const w = $('.proof__img'), im = new Image(); im.alt = D.layouts[i].n[L] + ', ' + D.layouts[i].who[L]; im.src = src(D.layouts[i].img); im.onload = () => { w.append(im); while (w.children.length > 2) w.firstChild.remove(); };
   if (innerWidth <= 1000) { const b = list.children[i]; list.scrollTo({ left: b.offsetLeft - 24, behavior: calm ? 'auto' : 'smooth' }); }
 }
@@ -117,27 +86,27 @@ function stopAuto() { auto = 1; clearInterval(autoT); }
 
 /* ---------- Light ---------- */
 const slats = $('.slats');
-D.light.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'slat' + (i === 3 ? ' is-on' : ''); b.style.setProperty('--i', i); b.innerHTML = `<img src="${src(n)}" alt="" loading="lazy"><span></span>`; const on = () => $$('.slat').forEach((s) => { s.classList.toggle('is-on', s === b); s.setAttribute('aria-pressed', s === b); }); b.setAttribute('aria-pressed', i === 3); b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && on()); b.addEventListener('focus', on); b.addEventListener('click', on); slats.append(b); });
+if (slats) D.light.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'slat' + (i === 3 ? ' is-on' : ''); b.style.setProperty('--i', i); b.innerHTML = `<img src="${src(n)}" alt="" loading="lazy"><span></span>`; const on = () => $$('.slat').forEach((s) => { s.classList.toggle('is-on', s === b); s.setAttribute('aria-pressed', s === b); }); b.setAttribute('aria-pressed', i === 3); b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && on()); b.addEventListener('focus', on); b.addEventListener('click', on); slats.append(b); });
 
 /* ---------- Past ---------- */
 const ol = $('.index ol'), peek = $('.peek');
-D.past.forEach((p) => { const li = document.createElement('li'); li.innerHTML = `<img src="${src(p[4])}" alt="" loading="lazy"><b></b><span></span><time>${p[3]}</time>`; $('b', li).textContent = p[0]; li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; peek.innerHTML = `<img src="${src(p[4])}" alt="">`; peek.classList.add('on'); }); ol.append(li); });
-ol.addEventListener('pointerleave', () => peek.classList.remove('on'));
-ol.addEventListener('pointermove', (e) => { peek.style.transform = `translate(${Math.min(e.clientX + 24, innerWidth - 340)}px,${clamp(e.clientY - 120, 80, innerHeight - 250)}px)`; });
+if (ol) D.past.forEach((p) => { const li = document.createElement('li'); li.innerHTML = `<img src="${src(p[4])}" alt="" loading="lazy"><b></b><span></span><time>${p[3]}</time>`; $('b', li).textContent = p[0]; li.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; peek.innerHTML = `<img src="${src(p[4])}" alt="">`; peek.classList.add('on'); }); ol.append(li); });
+if (ol) ol.addEventListener('pointerleave', () => peek.classList.remove('on'));
+if (ol) ol.addEventListener('pointermove', (e) => { peek.style.transform = `translate(${Math.min(e.clientX + 24, innerWidth - 340)}px,${clamp(e.clientY - 120, 80, innerHeight - 250)}px)`; });
 
 /* ---------- Language ---------- */
 const en = {}; $$('[data-t]').forEach((e) => { en[e.dataset.t] = e.textContent; });
 function speak() {
   document.documentElement.lang = L ? 'fr' : 'en'; $$('[data-t]').forEach((e) => { e.textContent = L ? D.fr[e.dataset.t] : en[e.dataset.t]; });
   const b = $('.lang'); b.textContent = L ? 'EN' : 'FR'; b.setAttribute('aria-label', L ? 'Switch to English' : 'Passer en français'); label();
-  D.light.forEach((l, i) => { $('span', slats.children[i]).textContent = l[1 + L]; slats.children[i].setAttribute('aria-label', l[1 + L]); });
-  D.past.forEach((p, i) => { $('span', ol.children[i]).textContent = p[1 + L]; });
+  if (slats) D.light.forEach((l, i) => { $('span', slats.children[i]).textContent = l[1 + L]; slats.children[i].setAttribute('aria-label', l[1 + L]); });
+  if (ol) D.past.forEach((p, i) => { $('span', ol.children[i]).textContent = p[1 + L]; });
 }
 $('.lang').addEventListener('click', () => { L ^= 1; store('oasis-lang', L ? 'fr' : 'en'); speak(); });
 
 /* ---------- Boot ---------- */
-speak(); sizeHero(); sizeAxo(); pick(1, true); drawAxo(); tick();
-new ResizeObserver(() => { sizeHero(); tick(); }).observe(hc.parentNode); new ResizeObserver(() => { sizeAxo(); axoDirty = true; if (!axoOn) drawAxo(); }).observe(axo);
+speak(); sizeAxo(); pick(1, true); drawAxo();
+new ResizeObserver(() => { sizeAxo(); axoDirty = true; if (!axoOn) drawAxo(); }).observe(axo);
 new IntersectionObserver(([e]) => { const was = axoOn; axoOn = e.isIntersecting; if (axoOn && !was) requestAnimationFrame(loop); clearInterval(autoT); if (axoOn && !auto && !calm) autoT = setInterval(() => pick((cur + 1) % D.layouts.length), 4200); }, { threshold: .35 }).observe(axo);
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
 $$('.slats,.section,.work figure').forEach((e) => io.observe(e));

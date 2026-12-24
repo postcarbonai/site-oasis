@@ -21,21 +21,6 @@ h2{font-size:clamp(2rem,5vw,4.5rem);max-width:15ch}
 .lang{font-weight:700;min-width:2.75rem;min-height:2.75rem}
 @media(max-width:860px){.nav{display:none}}
 
-/* Hero */
-.hero{height:460vh;background:var(--aqua)}
-.hero__pin{position:sticky;top:4rem;height:calc(100svh - 4rem);display:grid;grid-template-rows:minmax(0,1fr) auto}
-.hero__stage{position:relative;overflow:hidden;background:var(--mist)}
-.hero__stage img,.hero__stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 74%}
-.hero__band{display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:end;padding:1.4rem var(--g) 1.6rem}
-h1{font-size:clamp(2.5rem,min(6vw,10.5vh),6.5rem);line-height:.98}
-h1>span{display:block}
-.roll{position:relative;height:1.12em;overflow:hidden;clip-path:inset(0 -1em 0 -1em)}
-.roll i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap;transform:translateY(115%);transition:transform .6s var(--e)}
-.roll i.is-on{transform:none}.roll i.is-out{transform:translateY(-115%)}
-.hero__side{max-width:21rem;display:grid;gap:1rem}
-.ticks{display:flex;gap:.5rem}.ticks button{flex:1;height:2.75rem;border-top:4px solid rgba(15,59,62,.25);text-align:left;font-weight:700;transition:border-color .3s}.ticks .is-on{border-color:var(--ink)}
-@media(max-width:860px){.hero__band{grid-template-columns:1fr;gap:.9rem;padding-block:1rem}h1{font-size:clamp(2.2rem,11.3vw,4.5rem)}.hero__side{max-width:none;gap:.5rem}.hero__side p{font-size:.95rem}}
-
 /* Layouts */
 .layouts{padding:clamp(4rem,9vw,8rem) var(--g) clamp(3rem,6vw,6rem)}
 .layouts__head{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:end;margin-bottom:2.5rem}.layouts__head p{max-width:34ch}
@@ -119,3 +104,13 @@ h1>span{display:block}
 .room__copy{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem clamp(2rem,6vw,6rem);margin-top:1.75rem;max-width:80rem}
 .contact .lead{max-width:44ch;margin-top:1.5rem}.contact h2{font-size:clamp(2.4rem,7.4vw,7.5rem)}
 @media(max-width:860px){.venue,.prac,.room__copy,.route__head{grid-template-columns:minmax(0,1fr)}.route__steps{overflow-x:auto;scrollbar-width:none;margin:0;padding:0}.route__steps button{flex:none}.route__stage{height:min(128vw,70vh)}.route__body{display:block;padding:0}.route__card{padding:1.25rem var(--g) 2.5rem;min-height:24rem}.route__key{bottom:auto;top:.75rem;right:1rem}.tag{height:1.9rem;font-size:.85rem}.tag b{width:1.9rem;height:1.9rem}}
+
+/* Loading page: the section of the hall draws itself, then the garage door rolls up */
+.is-loading{overflow:hidden}
+.load{position:fixed;inset:0;z-index:60;display:grid}.load__slats{position:absolute;inset:0;display:grid;grid-template-rows:repeat(9,1fr)}.load__slats i{background:var(--aqua);transform-origin:50% 0;box-shadow:0 1px 0 var(--aqua);transition:transform .55s cubic-bezier(.7,0,.2,1);transition-delay:calc((8 - var(--i))*65ms)}
+.load__in{position:relative;height:100svh;min-height:0;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.5rem;padding:1.4rem var(--g) 1.6rem;transition:opacity .25s}
+.load__mark{font:400 clamp(1.4rem,2.4vw,2.2rem)/1 'Dela Gothic One','Arial Black',sans-serif}
+.load svg{display:block;width:100%;height:100%;min-height:0;overflow:visible}.load svg path,.load svg circle{fill:none;stroke:var(--ink);stroke-width:.09;stroke-linejoin:round}.load .l1,.load .l2{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));transition:stroke-dashoffset .25s linear}.load .l2,.load .l3{stroke-width:.05}.load .l2{stroke-dashoffset:calc(1 - clamp(0,(var(--p,0) - .45)*1.8,1))}.load .l3{opacity:clamp(0,(var(--p,0) - .8)*8,1)}.load .l3 *{stroke-width:.06}
+.load__row{display:flex;justify-content:space-between;align-items:end;gap:2rem}.load__row p{max-width:22ch;font-weight:700;font-size:clamp(1.05rem,1.6vw,1.4rem);line-height:1.2}.load__row b{font-size:clamp(5rem,min(15vw,22svh),13rem);line-height:.74;font-weight:800;font-stretch:125%;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.load.open .load__in{opacity:0}.load.open .load__slats i{transform:scaleY(0)}.load.gone{display:none}
+.venue h1{font-size:clamp(2.2rem,5vw,4.5rem);max-width:15ch}

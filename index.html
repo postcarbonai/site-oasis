@@ -13,10 +13,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/v2/h-empty.webp" as="image">
 <link rel="stylesheet" href="css/v2.css">
 </head>
-<body>
+<body class="is-loading">
+<div class="load" role="status" aria-label="OASIS.bxl">
+  <div class="load__slats" aria-hidden="true"></div>
+  <div class="load__in">
+    <p class="load__mark">OASIS.bxl</p>
+    <svg viewBox="-.3 -8.1 15.4 8.4" aria-hidden="true"><path class="l1" pathLength="1" d="M0 0V-6.04L1.5 -7.68L7.3 -4.97L9.39 -7.68L14.79 -4.84V0Z"/><path class="l2" pathLength="1" d="M0 -2.45H2.42V-3.45H0M14.79 -2.45H12.35V-3.45H14.79M2.2 -2.45V0M12.57 -2.45V0"/><g class="l3"><circle cx="5.3" cy="-1.6" r=".14"/><path d="M5.3 -1.42V-.7L5.12 0M5.3 -.7L5.48 0M5.02 -.85L5.3 -1.25L5.58 -.85"/></g></svg>
+    <div class="load__row"><p data-t="ld">A space for creativity to gather, move and flourish</p><b>0</b></div>
+  </div>
+</div>
 <a class="skip" href="#venue" data-t="skip">Skip to the venue</a>
 <header class="top">
   <a class="mark" href="#top">OASIS.bxl</a>
@@ -28,21 +35,8 @@
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="h1">
-    <div class="hero__pin">
-      <div class="hero__stage"><img src="assets/v2/h-empty.webp" alt="The main hall of OASIS.bxl, empty: white walls, turquoise walkway, steel trusses"><canvas aria-hidden="true"></canvas></div>
-      <div class="hero__band">
-        <h1 id="h1"><span data-t="h1a">A space to</span><span class="roll"><i class="is-on" data-t="s0">present.</i><i data-t="s1">rehearse.</i><i data-t="s2">host.</i><i data-t="s3">share.</i></span></h1>
-        <div class="hero__side">
-          <p data-t="hsub">An independent, light-filled 300 m² venue in Brussels for artistic projects, cultural activity, and creative communities.</p>
-          <div class="ticks" role="group" aria-label="Views"><button data-i="0" class="is-on">1</button><button data-i="1">2</button><button data-i="2">3</button><button data-i="3">4</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="venue" id="venue" aria-labelledby="v-t">
-    <h2 id="v-t" data-t="vt">A flexible home for encounters, practice and exchange.</h2>
+    <h1 id="v-t" data-t="vt">A flexible home for encounters, practice and exchange.</h1>
     <div class="venue__copy">
       <p class="lead" data-t="v1">OASIS.bxl is an independent space in Brussels shaped for artistic projects, cultural activity and creative communities. Light-filled and generous in scale, the 300 m² venue offers a setting where different practices can meet without being confined to a single format.</p>
       <p data-t="v2">The space welcomes exhibitions, intimate concerts, open rehearsals, workshops, residencies and hybrid formats. Its flexible character supports both public-facing events and the quieter stages of making: testing, gathering, learning and developing ideas together.</p>
@@ -154,6 +148,7 @@
   </div>
   <address><a href="https://maps.google.com/?q=130+Rue+Berthelot,+1190+Forest" rel="noopener">130 rue Berthelot, 1190 Forest</a><a href="mailto:info.oasisbxl@gmail.com">info.oasisbxl@gmail.com</a><a href="tel:+32472605468">+32 472 60 54 68</a><a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></address>
 </footer>
+<script src="js/loader.js"></script>
 <script src="js/v2-data.js"></script>
 <script src="js/v2.js"></script>
 <script src="js/v2-route.js"></script>
