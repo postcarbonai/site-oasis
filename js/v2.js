@@ -105,7 +105,7 @@ list.addEventListener('keydown', (e) => { const s = { ArrowDown: 1, ArrowRight: 
 function label() {
   const l = D.layouts[cur]; [...list.children].forEach((b, i) => { b.textContent = D.layouts[i].n[L]; b.setAttribute('aria-checked', i === cur); b.tabIndex = i === cur ? 0 : -1; });
   $('.proof b').textContent = l.who[L]; $('.proof span').textContent = l.when[L]; $('.js-desc').textContent = l.d[L];
-  const c = $('.js-plan'); c.textContent = (L ? 'Prévoir : ' : 'Plan this: ') + l.n[L].toLowerCase();
+  const c = $('.js-plan'); c.textContent = (L ? 'Demande : ' : 'Enquiry: ') + l.n[L].toLowerCase();
   c.href = 'mailto:info.oasisbxl@gmail.com?subject=' + encodeURIComponent((L ? 'Projet à OASIS.bxl : ' : 'Project at OASIS.bxl: ') + l.n[L]);
 }
 function pick(i, first) {
@@ -140,5 +140,5 @@ speak(); sizeHero(); sizeAxo(); pick(1, true); drawAxo(); tick();
 new ResizeObserver(() => { sizeHero(); tick(); }).observe(hc.parentNode); new ResizeObserver(() => { sizeAxo(); axoDirty = true; if (!axoOn) drawAxo(); }).observe(axo);
 new IntersectionObserver(([e]) => { const was = axoOn; axoOn = e.isIntersecting; if (axoOn && !was) requestAnimationFrame(loop); clearInterval(autoT); if (axoOn && !auto && !calm) autoT = setInterval(() => pick((cur + 1) % D.layouts.length), 4200); }, { threshold: .35 }).observe(axo);
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-$$('.slats,.section,.trio figure,.work figure').forEach((e) => io.observe(e));
+$$('.slats,.section,.work figure').forEach((e) => io.observe(e));
 })();
