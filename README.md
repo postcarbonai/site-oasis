@@ -15,3 +15,9 @@ Site d'OASIS.bxl (130 rue Berthelot, 1190 Forest), inspiré de rikoutaku.work : 
 - Remplacer la maquette procédurale par le modèle ArchiCAD exporté (OBJ → GLB) quand il sera disponible.
 - Ajouter les photos du Drive OASIS.
 - Prévoir une version française.
+
+## Maquette v2 (branche `maquette-v2`)
+- `index.html`, `css/v2.css`, `js/v2.js` : nouvelle page, bilingue EN/FR (`?lang=fr`), sans dépendance externe hormis la police du logo.
+- `js/v2-data.js` : les neuf aménagements, les ambiances lumineuses, la liste des événements et les textes français. C'est le seul fichier à modifier pour changer le contenu.
+- `assets/v2/` : photos du Drive OASIS. Les quatre `h-*.webp` sont recalées sur le même point de vue.
+- La version précédente reste en ligne sur `main`.

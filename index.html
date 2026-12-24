@@ -1,215 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>OASIS.bxl — Events & coworking in Forest, Brussels</title>
-<meta name="description" content="OASIS.bxl is an independent venue at 130 rue Berthelot, Forest (Brussels): 300 m², 7 m high, for exhibitions, concerts, dinners, workshops and coworking." />
-<meta property="og:title" content="OASIS.bxl" />
-<meta property="og:description" content="One room, many lives. Events & coworking in Forest, Brussels." />
-<meta property="og:image" content="assets/images/card.jpg" />
-<meta property="og:type" content="website" />
-<meta name="theme-color" content="#7BEEFD" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet" />
-<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/style.css" />
-<script type="importmap">
-{ "imports": {
-  "three": "./js/vendor/three.module.min.js",
-  "three/addons/": "./js/vendor/addons/"
-} }
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OASIS.bxl — One room, many layouts. Forest, Brussels</title>
+<meta name="description" content="OASIS.bxl, 130 rue Berthelot, Forest (Brussels). 300 m², 7 m high: see how the same room becomes an exhibition, a concert, a dinner or a market.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7BEEFD">
+<meta property="og:title" content="OASIS.bxl">
+<meta property="og:image" content="assets/v2/h-cocktail.webp">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/v2/h-empty.webp" as="image">
+<link rel="stylesheet" href="css/v2.css">
 </head>
-<body class="is-loading">
-
-<!-- Preloader: the pool fills with Aqua Splash -->
-<div class="loader" aria-hidden="true">
-  <div class="loader__pool"><div class="loader__water"></div></div>
-  <p class="loader__line">Opening the doors</p>
-  <p class="loader__count"><span class="js-count">0</span>%</p>
-</div>
-
-<canvas class="stage" aria-hidden="true"></canvas>
-
+<body>
+<a class="skip" href="#layouts" data-t="skip">Skip to the layouts</a>
 <header class="top">
-  <a class="wordmark" href="#top" aria-label="OASIS.bxl, back to top">OASIS.bxl</a>
-  <nav class="top__nav" aria-label="Main">
-    <a href="#uses">Uses</a>
-    <a href="#room">The room</a>
-    <a href="#work">Coworking</a>
-    <a href="#agenda">Agenda</a>
-    <a href="#open-call">Open call</a>
-    <a href="#contact" class="top__cta">Book a visit</a>
+  <a class="mark" href="#top">OASIS.bxl</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#layouts" data-t="n1">Layouts</a><a href="#light" data-t="n2">Light</a><a href="#room" data-t="n3">The room</a><a href="#work">Coworking</a><a href="#agenda">Agenda</a>
   </nav>
+  <button class="lang" type="button" aria-label="Passer en français">FR</button>
+  <a class="btn btn--s" href="#contact" data-t="visit">Book a visit</a>
 </header>
 
 <main id="top">
-
-  <!-- 1. Hero: the room assembles -->
-  <section class="hero" data-scene="hero">
-    <div class="hero__copy">
-      <h1 class="hero__title">OASIS<span>.bxl</span></h1>
-      <p class="hero__sub">Events &amp; coworking in Forest, Brussels</p>
-    </div>
-    <div class="hero__foot">
-      <p class="hero__note">Behind a discreet street door on rue Berthelot: 300&nbsp;m² of light, 7&nbsp;metres high.</p>
-      <p class="hero__hint">Scroll to open the room</p>
-    </div>
-  </section>
-
-  <!-- 2. Manifesto: the room comes apart -->
-  <section class="manifesto" data-scene="manifesto">
-    <div class="manifesto__pin">
-      <p class="manifesto__line">Open the doors.</p>
-      <p class="manifesto__line">Spark connections.</p>
-      <p class="manifesto__line">Create the conditions for ideas to flourish.</p>
-    </div>
-  </section>
-
-  <!-- 3. Uses: one room, five configurations -->
-  <section class="uses" id="uses" data-scene="uses">
-    <div class="uses__pin">
-      <h2 class="uses__title">One room.<br />Many lives.</h2>
-      <ol class="uses__list">
-        <li class="use is-active" data-use="0">
-          <h3>Present</h3>
-          <p>Exhibitions and installations. Free-standing walls, plinths and a 7&nbsp;m volume for large pieces.</p>
-        </li>
-        <li class="use" data-use="1">
-          <h3>Perform</h3>
-          <p>Acoustic concerts, performances and screenings. A stage against the wall, room for a standing crowd.</p>
-        </li>
-        <li class="use" data-use="2">
-          <h3>Gather</h3>
-          <p>Dinners, launches, private and professional events. Long tables, with the bar at the back.</p>
-        </li>
-        <li class="use" data-use="3">
-          <h3>Practise</h3>
-          <p>Workshops, rehearsals, residencies, film and photo shoots. An open floor for making and testing.</p>
-        </li>
-        <li class="use" data-use="4">
-          <h3>Work</h3>
-          <p>Coworking, week in, week out. Desks on the mezzanine and on the floor, a meeting room when you need one.</p>
-        </li>
-      </ol>
-      <div class="uses__progress" aria-hidden="true">
-        <span class="js-use-num">1</span> / 5
-        <div class="uses__bar"><i class="js-use-bar"></i></div>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__pin">
+      <div class="hero__stage"><img src="assets/v2/h-empty.webp" alt="The main hall of OASIS.bxl, empty: white walls, turquoise walkway, steel trusses"><canvas aria-hidden="true"></canvas></div>
+      <div class="hero__band">
+        <h1 id="h1"><span data-t="h1a">One room,</span><span class="roll"><i class="is-on" data-t="s0">empty.</i><i data-t="s1">on the floor.</i><i data-t="s2">for cocktails.</i><i data-t="s3">as a market.</i></span></h1>
+        <div class="hero__side">
+          <p data-t="hsub">Same viewpoint, same hall, four different days at 130 rue Berthelot, Forest.</p>
+          <div class="ticks" role="group" aria-label="Views"><button data-i="0" class="is-on">1</button><button data-i="1">2</button><button data-i="2">3</button><button data-i="3">4</button></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. The room: facts + photos -->
-  <section class="room" id="room">
-    <div class="room__intro">
-      <h2>The room</h2>
-      <p>A rare volume, easy to reach and quick to adapt. You come in quietly from the street and find a large, light-filled hall, ready for ideas, gestures, voices, audiences and collaborations.</p>
+  <section class="layouts" id="layouts" aria-labelledby="l-t">
+    <div class="layouts__head">
+      <h2 id="l-t" data-t="lt">Pick a layout. The room rearranges.</h2>
+      <p data-t="lp">Each one has already happened here. The drawing follows the building plans; the furniture is indicative.</p>
+    </div>
+    <div class="layouts__grid">
+      <div class="layouts__list" role="radiogroup" aria-labelledby="l-t"></div>
+      <div class="axo"><canvas aria-hidden="true"></canvas><p class="axo__hint" data-t="drag">Drag to turn</p></div>
+      <figure class="proof"><div class="proof__img"></div><figcaption><b></b><span></span></figcaption></figure>
+    </div>
+    <div class="layouts__cta"><p class="js-desc" aria-live="polite"></p><a class="btn btn--ink js-plan" href="#contact"></a></div>
+  </section>
+
+  <section class="light" id="light" aria-labelledby="li-t">
+    <div class="light__head"><h2 id="li-t" data-t="lit">Then change the light.</h2><p data-t="lip">Daylight comes through the roof. After dark, the white walls take whatever colour you give them.</p></div>
+    <div class="slats"></div>
+  </section>
+
+  <section class="room" id="room" aria-labelledby="r-t">
+    <h2 id="r-t" data-t="rt">Seven metres of air.</h2>
+    <div class="section" aria-hidden="true">
+      <svg viewBox="-1.2 -8.6 17.6 10.2">
+        <g class="dr">
+          <path d="M0 0V-6.04L1.5 -7.68L7.3 -4.97L9.39 -7.68L14.79 -4.84V0Z" pathLength="1"/>
+          <path d="M0 -2.45H2.42V-2.15H0M14.79 -2.45H12.35V-2.15H14.79M2.42 -2.45V-3.45H0M12.35 -2.45V-3.45H14.79" pathLength="1"/>
+          <path d="M2.2 -2.15V0M12.57 -2.15V0" pathLength="1"/>
+          <path d="M-1 0H15.8" pathLength="1"/>
+        </g>
+        <g class="dim"><path d="M9.39 -7.5V-.08M9.24 -7.5H9.54M9.24 -.08H9.54"/><text x="9.7" y="-3.6">7 m</text></g>
+        <g class="ppl"><circle cx="5.3" cy="-1.6" r=".14"/><path d="M5.3 -1.42V-.7M5.3 -.7L5.12 0M5.3 -.7L5.48 0M5.3 -1.25L5.02 -.85M5.3 -1.25L5.58 -.85"/><circle cx="1.1" cy="-4.05" r=".14"/><path d="M1.1 -3.87V-3.15M1.1 -3.15L.95 -2.45M1.1 -3.15L1.25 -2.45"/></g>
+        <text class="cap" x="3.1" y=".75" data-t="cap">Section through the main hall</text>
+      </svg>
     </div>
     <dl class="facts">
-      <div><dt>Surface</dt><dd>300&nbsp;m²<small>200&nbsp;m² hall + 100&nbsp;m² mezzanine</small></dd></div>
-      <div><dt>Height</dt><dd>7&nbsp;m<small>with a peripheral upper walkway</small></dd></div>
-      <div><dt>Access</dt><dd>Street level<small>garage door for vans, artworks and sets</small></dd></div>
-      <div><dt>On site</dt><dd>Bar &amp; lounge<small>two toilets off the main space</small></dd></div>
+      <div><dt data-t="f1">Floor</dt><dd>200 m²</dd></div>
+      <div><dt data-t="f2">Mezzanine</dt><dd>100 m²</dd></div>
+      <div><dt data-t="f3">Getting in</dt><dd data-t="f3d">Street level, with a garage door wide enough for vans and sets</dd></div>
+      <div><dt data-t="f4">Welcome hall</dt><dd data-t="f4d">Equipped bar, lounge and two toilets</dd></div>
+      <div><dt data-t="f5">Sound and light</dt><dd data-t="f5d">On request, at extra cost</dd></div>
     </dl>
-    <figure class="explore" aria-label="3D model of the public spaces">
-      <iframe src="maquette/?embed=1" title="OASIS.bxl, 3D model you can turn and explore" loading="lazy"></iframe>
-      <figcaption>Drag to turn the model and look at it from any angle. Switch views, cut at 1.2&nbsp;m or add the roof with the buttons.</figcaption>
-    </figure>
-    <div class="gallery">
-      <figure class="shot shot--wide"><img src="assets/images/image06.jpg" alt="Audience gathered around a live performance in blue light" loading="lazy" /><figcaption>A concert night</figcaption></figure>
-      <figure class="shot"><img src="assets/images/image01.jpg" alt="Light installation: beams of white light crossing the dark venue" loading="lazy" /><figcaption>Light installation</figcaption></figure>
-      <figure class="shot"><img src="assets/images/image04.jpg" alt="Bar built from reused materials under a neon tube in the white main hall" loading="lazy" /><figcaption>The bar</figcaption></figure>
-      <figure class="shot"><img src="assets/images/image07.jpg" alt="Garage-style entrance with a neon tube and glass doors" loading="lazy" /><figcaption>The garage door</figcaption></figure>
-      <figure class="shot"><img src="assets/images/image10.jpg" alt="Night installation with a projection in the dark venue" loading="lazy" /><figcaption>After dark</figcaption></figure>
-      <figure class="shot shot--wide"><img src="assets/images/image05.jpg" alt="Coworking mezzanine with desks under the white steel roof" loading="lazy" /><figcaption>The mezzanine</figcaption></figure>
+    <div class="trio">
+      <figure><img src="assets/v2/walk.webp" loading="lazy" alt="View down into the hall from the turquoise walkway"><figcaption data-t="t1">From the walkway</figcaption></figure>
+      <figure><img src="assets/v2/bar.webp" loading="lazy" alt="Bar built from concrete blocks under pink neon"><figcaption data-t="t2">The bar</figcaption></figure>
+      <figure><img src="assets/v2/corridor.webp" loading="lazy" alt="White brick corridor lit by vertical tubes"><figcaption data-t="t3">The way in</figcaption></figure>
     </div>
   </section>
 
-  <!-- 5. Coworking -->
-  <section class="work" id="work">
+  <section class="index" aria-labelledby="i-t">
+    <h2 id="i-t" data-t="it">It has already been…</h2>
+    <ol></ol>
+    <div class="peek" aria-hidden="true"></div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="w-t">
+    <figure class="work__img"><img src="assets/v2/cowork2.webp" loading="lazy" alt="Coworking floor under the white trusses, with a long red table"></figure>
     <div class="work__copy">
-      <h2>A place to work, think and stay for a while</h2>
-      <p>Not every coworking needs to feel corporate. At OASIS.bxl, work happens in a place with character: calm and professional during the day, connected to the culture that fills the room at night. For freelancers, architects, designers, cultural workers, researchers and small creative teams.</p>
-      <ul class="rhythms">
-        <li><b>3 months</b> to build momentum and settle a routine</li>
-        <li><b>6 months</b> for deeper projects and steady development</li>
-        <li><b>1 year</b> for a real professional home</li>
-      </ul>
+      <h2 id="w-t" data-t="wt">Upstairs, people are working.</h2>
+      <p data-t="wp">Ten desks in a bright, shared workspace for architects, designers, cultural workers and small teams. Internet, heating, coffee, kitchenette and meeting room included. Stay 3 months, 6 months or a year.</p>
+      <p class="price"><b>€199</b> <span data-t="w1">per desk, per month</span></p>
+      <a class="btn btn--ink" href="mailto:info.oasisbxl@gmail.com?subject=Coworking%20at%20OASIS.bxl" data-t="wc">Ask for a desk</a>
     </div>
-    <div class="prices">
-      <div class="price">
-        <p class="price__amount"><sup>€</sup>199</p>
-        <p class="price__unit">per desk, per month</p>
-        <p>High-speed internet, kitchen and coffee machine, heating, and the wider OASIS environment.</p>
-      </div>
-      <div class="price">
-        <p class="price__amount"><sup>€</sup>29</p>
-        <p class="price__unit">meeting room, per hour</p>
-        <p>A large sound-insulated room for up to 10 people, with display space and kitchen access.</p>
-      </div>
+    <figure class="work__img2"><img src="assets/v2/meeting.webp" loading="lazy" alt="Meeting room opening onto the kitchen and stairs"></figure>
+  </section>
+
+  <section class="call" id="open-call" aria-labelledby="c-t">
+    <video src="assets/video/open-call-2027.mp4" poster="assets/images/open-call-2027.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Open call poster, artistic residencies 2027"></video>
+    <div>
+      <h2 id="c-t" data-t="ct">Take the room for two to four weeks.</h2>
+      <p data-t="cp">The 2027 residencies give three projects free access to the hall, from mid-February, with the chance to show the result to the public.</p>
+      <p class="dead" data-t="cd">Apply before 17 January 2027, 23:59</p>
+      <a class="btn btn--ink" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/1-_7jryFFEKnfCxxyn0yUF_a8eQ7tNf6a6CFIIU8RyEI/viewform" data-t="cc">Apply online</a>
     </div>
   </section>
 
-  <!-- 6. Open call: artistic residencies 2027 -->
-  <section class="call" id="open-call">
-    <div class="call__media">
-      <video class="call__video" src="assets/video/open-call-2027.mp4" poster="assets/images/open-call-2027.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated poster: Open Call, artistic residencies 2027, deadline 17 January 2027"></video>
-    </div>
-    <div class="call__copy">
-      <p class="call__kicker">Open call &middot; Artistic residencies 2027</p>
-      <h2>A room to experiment in.</h2>
-      <p>In 2027 we open OASIS.bxl to artists, collectives and creative practitioners who want to test ideas at full scale: 2 to 4 weeks of free access to the Atelier C, 300&nbsp;m² and 7&nbsp;m high, with the chance to present the result to the public.</p>
-      <ul class="call__facts">
-        <li><b>2&ndash;4 weeks</b> of free access</li>
-        <li><b>3 projects</b> for the first edition</li>
-        <li><b>From mid-February</b> 2027</li>
-      </ul>
-      <p class="call__deadline">Deadline <b>17 January 2027</b>, 23:59 CET</p>
-      <div class="call__actions">
-        <a class="button button--ink" href="https://docs.google.com/forms/d/1-_7jryFFEKnfCxxyn0yUF_a8eQ7tNf6a6CFIIU8RyEI/viewform" rel="noopener" target="_blank">Apply with the online form</a>
-        <a class="call__mail" href="mailto:projects.oasisbxl@gmail.com?subject=Open%20Call%202027">Trouble with your files? projects.oasisbxl@gmail.com</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Agenda + links, read live from the OASIS.bxl Linktree (single source) -->
-  <section class="agenda" id="agenda" aria-labelledby="agenda-title">
-    <div class="agenda__head">
-      <p class="agenda__kicker">Agenda</p>
-      <h2 id="agenda-title">What&rsquo;s on.</h2>
-    </div>
-    <ol class="agenda__next js-agenda-next" aria-label="Upcoming events"></ol>
-    <p class="agenda__empty js-agenda-empty" hidden>New dates are on their way. Follow <a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a> or join the newsletter below to hear first.</p>
-    <div class="agenda__past">
-      <h3>Past events</h3>
-      <ul class="js-agenda-past"></ul>
-    </div>
+  <section class="agenda" id="agenda" aria-labelledby="a-t">
+    <h2 id="a-t" data-t="at">What’s on</h2>
+    <ol class="agenda__next js-agenda-next"></ol>
+    <p class="js-agenda-empty" hidden><span data-t="ae">New dates are on their way.</span> <a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></p>
+    <div class="agenda__past"><h3 data-t="ap">Past events</h3><ul class="js-agenda-past"></ul></div>
     <div class="agenda__links js-agenda-links"></div>
   </section>
-
 </main>
 
-<!-- 6. Contact -->
 <footer class="contact" id="contact">
-  <h2 class="contact__title">Bring your project.</h2>
-  <p class="contact__lead">Tell us what you want to make happen and when. We reply with availability and a time to visit.</p>
-  <a class="button" href="mailto:info.oasisbxl@gmail.com?subject=Project%20at%20OASIS.bxl">Write to info.oasisbxl@gmail.com</a>
-  <div class="contact__grid">
-    <p><span>Visit</span><a href="https://maps.google.com/?q=130+Rue+Berthelot,+1190+Forest" rel="noopener">130 Rue Berthelot<br />1190 Forest, Brussels</a></p>
-    <p><span>Call</span><a href="tel:+32472605468">+32 472 60 54 68</a></p>
-    <p><span>Follow</span><a href="https://www.instagram.com/oasis.bxl/" rel="noopener">Instagram @oasis.bxl</a></p>
+  <h2><span data-t="kt">What will it be next?</span></h2>
+  <div class="contact__row">
+    <a class="btn btn--ink js-mail" href="mailto:info.oasisbxl@gmail.com?subject=Project%20at%20OASIS.bxl" data-t="kc">Tell us your idea</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfcNeOkQjVH_EkjrBqD_Vkz0tTRDsHLlwkHfYBTa0xUr-L6SA/viewform" data-t="kf">Fill in the event form</a>
   </div>
-  <p class="contact__legal">© 2026 OASIS.bxl ASBL</p>
+  <address><a href="https://maps.google.com/?q=130+Rue+Berthelot,+1190+Forest" rel="noopener">130 rue Berthelot, 1190 Forest</a><a href="mailto:info.oasisbxl@gmail.com">info.oasisbxl@gmail.com</a><a href="tel:+32472605468">+32 472 60 54 68</a><a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></address>
 </footer>
-
-
-<noscript><style>.loader{display:none}.stage{display:none}body.is-loading{overflow:auto}</style></noscript>
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/v2-data.js"></script>
+<script src="js/v2.js"></script>
 <script src="js/agenda.js" defer></script>
-<script type="module" src="js/main.js"></script>
 </body>
 </html>
