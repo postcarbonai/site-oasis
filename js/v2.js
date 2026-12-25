@@ -4,7 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const src = (n) => `assets/v2/${n}.webp`, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let L = 0;
-try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('oasis-lang')) === 'fr' ? 1 : 0; } catch {}
+try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('oasis-lang') || navigator.language.slice(0, 2)) === 'fr' ? 1 : 0; } catch {}
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 let auto = 0, autoT = null;

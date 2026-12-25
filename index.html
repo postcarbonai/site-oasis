@@ -3,103 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OASIS.bxl — beta</title>
+<title>OASIS.bxl</title>
 <meta name="description" content="OASIS.bxl, an independent, light-filled 300 m² venue in Brussels.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#071F21">
+<meta name="theme-color" content="#7BEEFD">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/v2.css">
-<link rel="stylesheet" href="css/beta.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
-<body class="beta is-loading">
+<body class="ld">
+<script src="js/section-loader.js" data-size="open" data-wait="assets/v2/empty2.webp assets/v2/h-cocktail.webp"></script>
 <a class="skip" href="#venue" data-t="skip">Skip to the venue</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="O" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 8a42 42 0 1 0 0 84a42 42 0 1 0 0-84ZM50 34a16 16 0 1 1 0 32a16 16 0 1 1 0-32Z"/></symbol>
-  <symbol id="A" viewBox="0 0 100 100"><path d="M6 92L50 8L94 92H65L50 62L35 92Z"/></symbol>
-  <symbol id="S" viewBox="0 0 100 100"><path d="M10 8H90V31H37V38H90V92H10V69H63V62H10Z"/></symbol>
-  <symbol id="I" viewBox="0 0 100 100"><path d="M16 8H84V28H64V72H84V92H16V72H36V28H16Z"/></symbol>
+  <symbol id="gO" viewBox="-54 -908 1080 1080"><path d="M485 10Q256 10 148-89Q40-189 40-369Q40-547 148-647Q255-747 485-747Q716-747 824-647Q931-547 931-369Q931-188 824-89Q717 10 485 10M485-194Q596-194 645-236Q694-279 694-369Q694-457 645-500Q596-543 485-543Q375-543 326-500Q277-457 277-369Q277-280 326-237Q375-194 485-194"/></symbol>
+  <symbol id="gA" viewBox="836 -908 1080 1080"><path d="M1841 0L1582 0Q1563-57 1531-143L1212-143L1162 0L911 0L1191-726L1559-726L1841 0M1269-299L1474-299Q1436-404 1396-509L1372-574Q1337-483 1269-299"/></symbol>
+  <symbol id="gS" viewBox="1736 -908 1080 1080"><path d="M1854-86Q1888-137 1910-181Q1933-225 1954-283Q2025-242 2119-219Q2213-196 2294-196Q2377-196 2411-210Q2445-225 2445-242Q2445-303 2259-303Q2055-303 1963-345Q1871-388 1871-483Q1871-618 1983-682Q2095-746 2274-746Q2378-746 2487-719Q2597-693 2685-647Q2656-581 2624-486Q2618-466 2614-456Q2563-497 2460-524Q2357-552 2278-552Q2183-552 2150-539Q2117-527 2117-503Q2117-479 2162-464Q2208-450 2294-450Q2506-450 2602-401Q2698-353 2698-253Q2698-113 2596-51Q2494 10 2287 10Q2176 10 2061-14Q1946-39 1854-86"/></symbol>
+  <symbol id="gI" viewBox="2528 -908 1080 1080"><path d="M3359-726L3359-527Q3240-533 3183-534L3183-192Q3241-193 3359-199L3359 0L2778 0L2778-199Q2893-193 2953-192L2953-534Q2893-533 2778-527L2778-726"/></symbol>
+  <symbol id="logo" viewBox="40 -780 6238 790"><path d="M485 10Q256 10 148-89Q40-189 40-369Q40-547 148-647Q255-747 485-747Q716-747 824-647Q931-547 931-369Q931-188 824-89Q717 10 485 10M485-194Q596-194 645-236Q694-279 694-369Q694-457 645-500Q596-543 485-543Q375-543 326-500Q277-457 277-369Q277-280 326-237Q375-194 485-194 M1841 0L1582 0Q1563-57 1531-143L1212-143L1162 0L911 0L1191-726L1559-726L1841 0M1269-299L1474-299Q1436-404 1396-509L1372-574Q1337-483 1269-299 M1854-86Q1888-137 1910-181Q1933-225 1954-283Q2025-242 2119-219Q2213-196 2294-196Q2377-196 2411-210Q2445-225 2445-242Q2445-303 2259-303Q2055-303 1963-345Q1871-388 1871-483Q1871-618 1983-682Q2095-746 2274-746Q2378-746 2487-719Q2597-693 2685-647Q2656-581 2624-486Q2618-466 2614-456Q2563-497 2460-524Q2357-552 2278-552Q2183-552 2150-539Q2117-527 2117-503Q2117-479 2162-464Q2208-450 2294-450Q2506-450 2602-401Q2698-353 2698-253Q2698-113 2596-51Q2494 10 2287 10Q2176 10 2061-14Q1946-39 1854-86 M3359-726L3359-527Q3240-533 3183-534L3183-192Q3241-193 3359-199L3359 0L2778 0L2778-199Q2893-193 2953-192L2953-534Q2893-533 2778-527L2778-726 M3439-86Q3473-137 3495-181Q3518-225 3539-283Q3610-242 3704-219Q3798-196 3879-196Q3962-196 3996-210Q4030-225 4030-242Q4030-303 3844-303Q3640-303 3548-345Q3456-388 3456-483Q3456-618 3568-682Q3680-746 3859-746Q3963-746 4072-719Q4182-693 4270-647Q4241-581 4209-486Q4203-466 4199-456Q4148-497 4045-524Q3942-552 3863-552Q3768-552 3735-539Q3702-527 3702-503Q3702-479 3747-464Q3793-450 3879-450Q4091-450 4187-401Q4283-353 4283-253Q4283-113 4181-51Q4079 10 3872 10Q3761 10 3646-14Q3531-39 3439-86 M4459 10Q4415 10 4384-21Q4353-53 4353-97Q4353-141 4384-172Q4415-203 4459-203Q4502-203 4533-171Q4565-140 4565-97Q4565-53 4533-21Q4502 10 4459 10 M5069-556Q5136-556 5188-515Q5241-475 5270-408Q5299-342 5299-267Q5299-191 5270-127Q5241-64 5189-27Q5137 10 5072 10Q4996 10 4940-22Q4884-55 4856-125L4827 0L4635 0Q4641-188 4641-389Q4641-592 4635-778L4861-778L4858-655Q4853-525 4853-423Q4880-491 4935-523Q4991-556 5069-556M4967-158Q5015-158 5043-190Q5071-222 5071-273Q5071-319 5040-347Q5010-376 4965-376Q4942-376 4917-365Q4892-355 4874-331Q4856-308 4856-273Q4856-211 4884-184Q4912-158 4967-158 M5994-546L5792-280L6002 0L5754 0Q5735-38 5684-111L5661-144Q5655-135 5647-125Q5640-115 5633-103Q5613-75 5595-48Q5578-21 5567 0L5319 0L5529-280L5327-546L5574-546Q5588-518 5628-459L5661-409L5689-452Q5731-515 5747-546 M6277-400Q6276-340 6276-216Q6276-67 6278 0L6042 0L6043-113Q6045-299 6045-400Q6045-496 6043-672L6042-780L6278-780Q6276-638 6276-548Q6276-448 6277-400"/></symbol>
 </defs></svg>
 
-<header class="bar">
-  <a class="bar__mark" href="#top" aria-label="OASIS.bxl"><svg><use href="#O"/></svg><svg><use href="#A"/></svg><svg><use href="#S"/></svg><svg><use href="#I"/></svg><svg><use href="#S"/></svg></a>
-  <nav aria-label="Main"><a href="#venue" data-t="n1">The venue</a><a href="#access" data-t="n2">Access</a><a href="#layouts" data-t="n3">Formats</a><a href="#agenda">Agenda</a></nav>
+<header class="hd">
+  <a class="hd__mark" href="#top" aria-label="OASIS.bxl"><svg viewBox="40 -780 6238 790" aria-hidden="true"><use href="#logo" x="40" y="-780" width="6238" height="790"/></svg></a>
+  <nav aria-label="Main"><a href="#venue" data-t="n1">The venue</a><a href="#agenda">Agenda</a><a href="#layouts" data-t="n3">Formats</a><a href="#access" data-t="n2">Access</a></nav>
   <button class="lang" type="button" aria-label="Passer en français">FR</button>
-  <a class="saw" href="#contact"><span data-t="visit">Contact</span></a>
+  <a class="stamp" href="#contact" data-t="visit">Contact</a>
 </header>
 
 <main id="top">
-  <section class="open">
-    <div class="open__photo"><img src="assets/v2/concert.webp" alt="Concert under the blue evening skylights of the Main Room"><canvas aria-hidden="true"></canvas></div>
-    <div class="open__veil" aria-hidden="true"></div>
-    <h1 class="tiles" aria-label="OASIS"></h1>
-    <div class="open__txt"><p class="open__big" data-t="bh">An independent, light-filled 300 m² venue.</p><p data-t="ba">130 rue Berthelot, 1190 Forest, Brussels</p><p class="open__cap" aria-hidden="true"></p></div>
-    <p class="open__pc" aria-hidden="true">0</p>
+  <section class="op">
+    <div class="op__ph"><img src="assets/v2/empty2.webp" alt="The whole Main Room: double sawtooth roof, white trusses, gallery walkway and concrete floor" fetchpriority="high"></div>
+    <h1 class="diag" aria-label="OASIS.bxl"></h1>
+    <div class="op__tx"><p class="big" data-t="kt">Open doors, spark connections.</p><hr><p class="big">130 rue Berthelot</p><p class="mid" data-t="lcity">1190 Forest, Brussels</p><hr><p class="sm" data-t="hsub">An independent, light-filled 300 m² venue in Brussels for artistic projects, cultural activity and creative communities.</p></div>
+    <div class="op__logo"><svg viewBox="40 -780 6238 790" role="img" aria-label="OASIS.bxl"><use href="#logo" x="40" y="-780" width="6238" height="790"/></svg></div>
   </section>
 
-  <section class="door" id="venue" aria-labelledby="b1">
-    <div class="door__pin">
-      <img src="assets/v2/h-cocktail.webp" alt="The Main Room set for a reception, seen from the floor" loading="lazy">
-      <div class="door__slats" aria-hidden="true"></div>
-      <div class="door__txt"><h2 id="b1" class="stretch" data-t="b1">A space for creativity to gather, move and flourish.</h2><p data-t="v1">OASIS.bxl is an independent space in Brussels shaped for artistic projects, cultural activity and creative communities. Light-filled and generous in scale, the 300 m² venue offers a setting where different practices can meet without being confined to a single format.</p></div>
-    </div>
+  <section class="wh" id="venue" aria-labelledby="wh-t">
+    <div class="wh__pin"><i class="k"></i><i></i><i class="k"></i><i></i>
+      <div class="wh__c"><h2 id="wh-t" data-t="lwh">What is OASIS?</h2><p class="big" data-t="b1">A space for creativity to gather, move and flourish.</p><p class="p" data-t="v1">OASIS.bxl is an independent space in Brussels shaped for artistic projects, cultural activity and creative communities. Light-filled and generous in scale, the 300 m² venue offers a setting where different practices can meet without being confined to a single format.</p><a class="btn btn--ink" href="#contact" data-t="kc">Write to OASIS.bxl</a></div>
+    <i></i><i class="k"></i><i></i><i class="k"></i></div>
   </section>
 
-  <section class="route" id="access" aria-labelledby="ro-t">
-    <div class="route__head"><h2 id="ro-t" class="stretch" data-t="rot">From rue Berthelot to the Main Room.</h2><p data-t="rop">Everything is on one level: the gate, the courtyard, the welcome hall and its bar, then a short corridor to the Main Room.</p></div>
-    <div class="route__steps" role="group" aria-labelledby="ro-t"></div>
-    <div class="route__body"><div class="route__stage"><canvas aria-hidden="true"></canvas></div><div class="route__card" aria-live="polite"><div class="route__img"></div><h3></h3><p></p></div><p class="route__key"><i></i><span data-t="rok">Private areas</span></p></div>
+  <section class="rm" aria-labelledby="rm-t">
+    <div class="rm__img"><img src="assets/v2/h-cocktail.webp" alt="The Main Room set for a reception, seen from the floor" loading="lazy"></div>
+    <div class="rm__b"><h2 id="rm-t" data-t="lrm">The Main Room</h2>
+      <button class="oct" type="button"><span class="on"><b>200 m²</b><small data-t="lf1">of open floor</small></span><span><b data-t="lh">7 m</b><small data-t="lf2">high, under a glazed sawtooth roof</small></span><span><b>100 m²</b><small data-t="lf3">of walkway above the room</small></span></button></div>
   </section>
 
-  <section class="mosaic" aria-labelledby="bm">
-    <div class="mosaic__head"><h2 id="bm" class="stretch" data-t="bm">One room, open to every format.</h2><p data-t="bmp">Every square opens full size.</p></div>
-    <div class="mosaic__grid"></div>
-  </section>
+  <section class="ag0" id="agenda" aria-labelledby="ag-t"><h2 id="ag-t" data-t="at">What’s on</h2><p data-t="lag">Exhibitions, intimate concerts, open rehearsals, workshops, residencies and hybrid formats.</p></section>
+  <div class="dia" aria-hidden="true"><div class="dia__pin"><i></i><span data-t="at">What’s on</span></div></div>
+  <div class="li">
+    <section><h3 data-t="lnx">Coming up</h3><ol class="js-next"></ol><p class="js-none"><span data-t="ae">New dates are on their way.</span> <a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></p></section>
+    <section><h3 data-t="ap">Past events</h3><ul class="js-past"></ul></section>
+  </div>
 
-  <section class="layouts" id="layouts" aria-labelledby="l-t">
-    <div class="layouts__head"><h2 id="l-t" class="stretch" data-t="lt">A blank canvas for encounters.</h2><p data-t="lp">From a first presentation to an evening of performance, OASIS.bxl adapts its blank canvas to the needs of artists, collectives and creative communities.</p></div>
+  <section class="layouts" id="layouts" aria-labelledby="l-t"><div class="lyt">
+    <div class="layouts__head"><h2 id="l-t" data-t="lt">A blank canvas for encounters.</h2><p data-t="lp">From a first presentation to an evening of performance, OASIS.bxl adapts its blank canvas to the needs of artists, collectives and creative communities.</p></div>
     <div class="layouts__grid">
       <div class="layouts__list" role="radiogroup" aria-labelledby="l-t"></div>
       <div class="axo"><canvas aria-hidden="true"></canvas><p class="axo__hint" data-t="drag">Drag to turn</p></div>
       <figure class="proof"><div class="proof__img"></div><figcaption><b></b><span></span></figcaption></figure>
     </div>
     <div class="layouts__cta"><p class="js-desc" aria-live="polite"></p><a class="btn btn--ink js-plan" href="#contact"></a></div>
+  </div></section>
+
+  <section class="gr" aria-label="Photographs"></section>
+
+  <section class="nb" aria-labelledby="nb-t"><h2 id="nb-t" data-t="bh">An independent, light-filled 300 m² venue.</h2><b aria-hidden="true"><span class="js-300">300</span><sup>m²</sup></b>
+    <ul><li><strong>200 m²</strong><span data-t="lg1">Ground floor</span></li><li><strong>100 m²</strong><span data-t="lg2">Mezzanine walkway</span></li><li><strong data-t="lh">7 m</strong><span data-t="lg3">High</span></li></ul></section>
+
+  <section class="route" id="access" aria-labelledby="ro-t">
+    <div class="route__head"><h2 id="ro-t" data-t="rot">From rue Berthelot to the Main Room.</h2><p data-t="rop">Everything is on one level: the gate, the courtyard, the welcome hall and its bar, then a short corridor to the Main Room.</p></div>
+    <div class="route__steps" role="group" aria-labelledby="ro-t"></div>
+    <div class="route__body"><div class="route__stage"><canvas aria-hidden="true"></canvas></div><div class="route__card" aria-live="polite"><div class="route__img"></div><h3></h3><p></p></div><p class="route__key"><i></i><span data-t="rok">Private areas</span></p></div>
+    <p class="route__3d"><a class="btn js-3d" href="maquette/" data-t="l3d">Explore the 3D model</a></p>
   </section>
 
-  <section class="verbs">
-    <ul><li><svg><use href="#o1"/></svg><span data-t="bv1">Test</span></li><li><svg><use href="#o2"/></svg><span data-t="bv2">Gather</span></li><li><svg><use href="#o3"/></svg><span data-t="bv3">Learn</span></li><li><svg><use href="#o4"/></svg><span data-t="bv4">Develop</span></li></ul>
-    <svg width="0" height="0" aria-hidden="true"><defs><symbol id="o1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></symbol><symbol id="o2" viewBox="0 0 100 100"><path d="M0 100V40L14 8L52 48L66 8L100 46V100Z"/></symbol><symbol id="o3" viewBox="0 0 100 100"><path d="M0 100V0H34V25H56V50H78V75H100V100Z"/></symbol><symbol id="o4" viewBox="0 0 100 100"><path d="M0 0H100V100H0Z"/></symbol></defs></svg>
-    <p data-t="bvt">From public-facing events to the quieter stages of making.</p>
-  </section>
-
-  <section class="ag" id="agenda" aria-labelledby="a-t">
-    <div class="ag__left"><div class="ag__pin"><i aria-hidden="true"></i><h2 id="a-t" data-t="at">What’s on</h2></div></div>
-    <div class="ag__right agenda">
-      <ol class="agenda__next js-agenda-next"></ol>
-      <p class="js-agenda-empty" hidden><span data-t="ae">New dates are on their way.</span> <a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></p>
-      <div class="agenda__past"><h3 data-t="ap">Past events</h3><ul class="js-agenda-past"></ul></div>
-      <div class="agenda__links js-agenda-links" hidden></div>
-    </div>
-  </section>
-
-  <section class="duo">
-    <article class="duo__a" id="work"><div><h2 data-t="wt">Coworking, bright and flexible.</h2><p data-t="wp">179 m² with 10 workstations, a shared meeting room and a shared kitchenette. Fast internet, heating, coffee supplies and regular cleaning are included. Flexible terms: 3 months, 6 months or 1 year.</p><p class="price"><b>€199</b> <span data-t="w1">per workstation / month</span></p><a class="btn btn--ink" href="mailto:info.oasisbxl@gmail.com?subject=Coworking%20at%20OASIS.bxl" data-t="wc">Coworking enquiry</a></div><img src="assets/v2/cowork2.webp" loading="lazy" alt="Coworking floor under the white trusses"></article>
-    <article class="duo__b" id="open-call"><div><h2 data-t="ct">Artistic Residencies 2027: open call.</h2><p data-t="cp">Three selected projects receive free access to the Main Room for two to four weeks from mid-February, with the possibility of a public presentation.</p><p class="dead" data-t="cd">Applications close on 17 January 2027, 23:59</p><a class="btn btn--ink" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/1-_7jryFFEKnfCxxyn0yUF_a8eQ7tNf6a6CFIIU8RyEI/viewform" data-t="cc">Application form</a></div><img src="assets/v2/install.webp" loading="lazy" alt="Light installation in the dark Main Room"></article>
+  <section class="tw">
+    <article id="work"><img src="assets/v2/cowork2.webp" loading="lazy" alt="Coworking floor under the white trusses"><div><h2 data-t="wt">Coworking, bright and flexible.</h2><p data-t="wp">179 m² with 10 workstations, a shared meeting room and a shared kitchenette. Fast internet, heating, coffee supplies and regular cleaning are included. Flexible terms: 3 months, 6 months or 1 year.</p><p class="price"><b>€199</b> <span data-t="w1">per workstation / month</span></p><a class="btn" href="mailto:info.oasisbxl@gmail.com?subject=Coworking%20at%20OASIS.bxl" data-t="wc">Coworking enquiry</a></div></article>
+    <article id="open-call"><img src="assets/v2/install.webp" loading="lazy" alt="Light installation in the dark Main Room"><div><h2 data-t="ct">Artistic Residencies 2027: open call.</h2><p data-t="cp">Three selected projects receive free access to the Main Room for two to four weeks from mid-February, with the possibility of a public presentation.</p><p class="dead" data-t="cd">Applications close on 17 January 2027, 23:59</p><a class="btn btn--ink" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/1-_7jryFFEKnfCxxyn0yUF_a8eQ7tNf6a6CFIIU8RyEI/viewform" data-t="cc">Application form</a></div></article>
   </section>
 </main>
 
-<footer class="end" id="contact">
-  <h2 class="stretch" data-t="kt">Open doors, spark connections.</h2>
-  <div class="end__row"><p data-t="kp">Artists, collectives, facilitators, producers, cultural organisations and brands are invited to imagine a fitting collaboration with OASIS.bxl.</p><div><a class="btn btn--ink" href="mailto:info.oasisbxl@gmail.com?subject=Project%20at%20OASIS.bxl" data-t="kc">Write to OASIS.bxl</a> <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfcNeOkQjVH_EkjrBqD_Vkz0tTRDsHLlwkHfYBTa0xUr-L6SA/viewform" data-t="kf">Event enquiry form</a></div></div>
+<footer class="ft" id="contact">
+  <h2 data-t="kt">Open doors, spark connections.</h2>
+  <div class="ft__r"><p data-t="kp">Artists, collectives, facilitators, producers, cultural organisations and brands are invited to imagine a fitting collaboration with OASIS.bxl.</p><div><a class="btn btn--ink" href="mailto:info.oasisbxl@gmail.com?subject=Project%20at%20OASIS.bxl" data-t="kc">Write to OASIS.bxl</a> <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfcNeOkQjVH_EkjrBqD_Vkz0tTRDsHLlwkHfYBTa0xUr-L6SA/viewform" data-t="kf">Event enquiry form</a></div></div>
   <address><a href="https://maps.google.com/?q=130+Rue+Berthelot,+1190+Forest" rel="noopener">130 rue Berthelot, 1190 Forest</a><a href="mailto:info.oasisbxl@gmail.com">info.oasisbxl@gmail.com</a><a href="tel:+32472605468">+32 472 60 54 68</a><a href="https://www.instagram.com/oasis.bxl/" rel="noopener">@oasis.bxl</a></address>
-  <div class="tiles tiles--end" aria-hidden="true"></div>
+  <svg viewBox="40 -780 6238 790" role="img" aria-label="OASIS.bxl"><use href="#logo" x="40" y="-780" width="6238" height="790"/></svg>
 </footer>
 
-<dialog class="view"><img alt=""><div class="view__bar"><p><b></b> <span></span></p><button type="button" class="view__p" aria-label="Previous / Précédente">←</button><button type="button" class="view__n" aria-label="Next / Suivante">→</button><button type="button" class="view__x" data-t="close">Close</button></div></dialog>
+<dialog class="vw"><img alt=""><div class="vw__b"><p><b></b> <span></span></p><button type="button" class="vw__p" aria-label="Previous / Précédente">←</button><button type="button" class="vw__n" aria-label="Next / Suivante">→</button><button type="button" class="vw__x" data-t="close">Close</button></div></dialog>
 <script src="js/v2-data.js"></script>
 <script src="js/v2.js"></script>
 <script src="js/v2-route.js"></script>
-<script src="js/beta.js"></script>
-<script src="js/agenda.js" defer></script>
+<script src="js/landing.js"></script>
 </body>
 </html>

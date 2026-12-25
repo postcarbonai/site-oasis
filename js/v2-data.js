@@ -26,7 +26,7 @@ window.OASIS = {
   route: {
     all: { b: ['Whole route', 'Parcours complet'], n: ['One continuous route', 'Un parcours continu'], d: ['White areas are open to the public. Select a step to see it up close.', 'Les espaces blancs sont accessibles au public. Chaque étape peut être affichée en détail.'] },
     steps: [
-      { n: ['Rue Berthelot', 'Rue Berthelot'], t: ['Street access', 'Accès rue'], d: ['130 rue Berthelot: a wide, secured garage door opens onto the passage. Vans can drive in to load and unload.', '130 rue Berthelot : une large porte de garage sécurisée ouvre sur le passage. Les camionnettes peuvent y entrer pour charger et décharger.'] },
+      { n: ['Rue Berthelot', 'Rue Berthelot'], t: ['Street access', 'Accès rue'], d: ['130 rue Berthelot: a wide, secured garage door opens onto the passage. Level access for loading and unloading.', '130 rue Berthelot : une large porte de garage sécurisée ouvre sur le passage. Accès de plain-pied pour le chargement et le déchargement.'] },
       { n: ['Courtyard', 'Cour'], t: ['Courtyard', 'Cour'], img: 'door', alt: ['Glass door between the welcome hall and the planted courtyard', 'Porte vitrée entre le hall d’accueil et la cour'], d: ['The outdoor courtyard leads to the double glass door of the welcome hall.', 'La cour extérieure mène à la double porte vitrée du hall d’accueil.'] },
       { n: ['Welcome hall and bar', 'Hall d’accueil et bar'], t: ['Hall + bar', 'Hall + bar'], img: 'bar', alt: ['The bar in the welcome hall', 'Le bar du hall d’accueil'], d: ['60 m² under a 7 m roof, with a fully equipped bar and a modular lounge area.', '60 m² sous 7 m de hauteur, avec un bar entièrement équipé et un espace lounge modulable.'] },
       { n: ['Corridor', 'Couloir'], t: ['Corridor', 'Couloir'], img: 'hall', alt: ['White brick corridor lit by vertical tubes', 'Couloir en briques blanches éclairé par des tubes verticaux'], d: ['A short corridor links the hall to the Main Room. The 2 restrooms are at the far end.', 'Un petit couloir relie le hall à la grande salle. Les 2 toilettes se trouvent au bout.'] },
@@ -34,6 +34,19 @@ window.OASIS = {
     ],
   },
   fr: {
+    "lcity": "1190 Forest, Bruxelles",
+    "lwh": "OASIS, c’est quoi ?",
+    "lrm": "La grande salle",
+    "lh": "7 m",
+    "lf1": "de sol libre",
+    "lf2": "de haut, sous une toiture vitrée en sheds",
+    "lf3": "de coursive au-dessus de la salle",
+    "lg1": "Au sol",
+    "lg2": "En mezzanine",
+    "lg3": "De haut",
+    "lag": "Expositions, concerts intimistes, répétitions ouvertes, ateliers, résidences et formats hybrides.",
+    "lnx": "À venir",
+    "l3d": "Explorer la maquette 3D",
     "ld": "Un espace où la créativité se rassemble, circule et s’épanouit",
     "b1": "Un espace où la créativité se rassemble, circule et s’épanouit.",
     "bh": "Un lieu indépendant de 300 m², baigné de lumière.",
